@@ -1,0 +1,74 @@
+
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv*/
+edge-inference-env/
+.edge-inference-env/
+edge-inference-*-env/
+
+# Testing and coverage artifacts
+.coverage
+.coverage.*
+htmlcov/
+/ci_reports/
+
+# Packaging artifacts
+build/
+dist/
+*.egg-info/
+
+# Model weights
+weights/*
+!weights/.gitkeep
+
+# Test data
+test_data/*
+!test_data/.gitkeep
+!test_data/README.md
+!test_data/ai_generated_car.jpg
+
+# Serialized models and inference artifacts
+*.onnx
+*.onnx.data
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.trt
+*.plan
+*.tflite
+*.engine
+*.timing.cache
+
+# Generated local benchmark results (root only; docs evidence is tracked)
+/benchmark_results/
+
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+secrets.json
+secrets/
+
+# IDE and editor settings
+.vscode/
+.idea/
+
+# Operating system artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files and logs
+*.log
+*.tmp

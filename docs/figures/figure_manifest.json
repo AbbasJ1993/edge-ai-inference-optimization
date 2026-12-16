@@ -1,0 +1,73 @@
+{
+  "status": "passed",
+  "validation_scope": "Consistency of aggregation outputs; original evidence verified by upstream aggregation, not re-read here.",
+  "source_sha256": {
+    "final_summary.csv": "00153b51f97aa41a9bf2cbd05662b210ee041a216b447b69002828033af1cd01",
+    "comparisons.csv": "1e79ca63c810d6a5e337a6b318e5f4a26a8bf2d500d898d6c88e296c7c1a7af8",
+    "parity_summary.csv": "45735f3824c65957c7598a80b912c0db41e80ff4f06940cbbc9da03384ede058",
+    "validation_report.json": "4cf80f6172443a83db7aa64169876abb9669d32510718fd0f3e0f46b7c608e10"
+  },
+  "audit_sha256": "fb5259c5d03f590fb81c0057e6ceeb7971722b439e82f541e4a159eba2f1fdf5",
+  "figures": [
+    {
+      "name": "01_host_latency",
+      "title": "Host I/O | Inference latency",
+      "caption": "Cross-experiment overview; separate runs, not a fully controlled comparison. GPU transfers included."
+    },
+    {
+      "name": "02_resident_latency",
+      "title": "Resident I/O | Inference latency",
+      "caption": "Cross-experiment overview; separate runs, not a fully controlled comparison. Preloaded device input and device output."
+    },
+    {
+      "name": "03_host_throughput",
+      "title": "Host I/O | Sequential throughput",
+      "caption": "Cross-experiment overview; separate runs, not a fully controlled comparison. Throughput from recorded wall time, not HTTP load."
+    },
+    {
+      "name": "04_resident_throughput",
+      "title": "Resident I/O | Sequential throughput",
+      "caption": "Cross-experiment overview; separate runs, not a fully controlled comparison. Throughput from recorded wall time, not HTTP load."
+    },
+    {
+      "name": "05_graph_cpu",
+      "title": "ORT CPU | Graph optimization",
+      "caption": "Within-experiment comparison; host I/O. Graph optimization levels, not CUDA Graph capture."
+    },
+    {
+      "name": "06_graph_cuda",
+      "title": "ORT CUDA | Graph optimization",
+      "caption": "Within-experiment comparison; host I/O. Graph optimization levels, not CUDA Graph capture."
+    },
+    {
+      "name": "07_io_binding",
+      "title": "ORT CUDA | I/O binding and transfer scope",
+      "caption": "Within-experiment comparison; transfer scope changes. *No per-iteration H2D/D2H; input preloaded."
+    },
+    {
+      "name": "08_trt_fp32",
+      "title": "ORT CUDA vs. TensorRT FP32",
+      "caption": "Within-experiment comparison; compare only within each I/O scope. TRT host reuses pageable output."
+    },
+    {
+      "name": "09_trt_precision",
+      "title": "TensorRT | FP32 vs. mixed FP16/FP32",
+      "caption": "Within-experiment comparison; FP32 I/O in both engines. Compare only within each I/O scope."
+    },
+    {
+      "name": "10_optimization_impact",
+      "title": "Optimization impact | Relative to local baselines",
+      "caption": "Within-experiment baselines; not cumulative. Hatched bars indicate a changed transfer scope."
+    },
+    {
+      "name": "11_engine_size",
+      "title": "TensorRT | Serialized engine size",
+      "caption": "47.22% smaller serialized engine; this is not runtime VRAM usage."
+    }
+  ],
+  "formats": [
+    "png",
+    "svg"
+  ],
+  "matplotlib_version": "3.10.8"
+}

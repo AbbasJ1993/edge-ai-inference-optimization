@@ -1,0 +1,1236 @@
+{
+  "schema_version": 1,
+  "purpose": "Inventory only; no comparability or accuracy claims",
+  "summary_count": 8,
+  "runs": [
+    {
+      "summary_path": "cpu_20261214T150029_860837Z/summary.csv",
+      "summary_sha256": "fee47b0206869adb8fd76f45b037604ca8c83debb1064dc013925aff6bf7caec",
+      "issues": [],
+      "columns": [
+        "backend",
+        "samples",
+        "mean_ms",
+        "std_ms",
+        "min_ms",
+        "p50_ms",
+        "p95_ms",
+        "p99_ms",
+        "max_ms",
+        "wall_ms",
+        "throughput_images_per_s"
+      ],
+      "rows": [
+        {
+          "backend": "pytorch",
+          "samples": "2500",
+          "mean_ms": "58.292451480000004",
+          "std_ms": "5.989632308746323",
+          "min_ms": "43.4191",
+          "p50_ms": "58.9854",
+          "p95_ms": "65.68504",
+          "p99_ms": "68.351548",
+          "max_ms": "114.0373",
+          "wall_ms": "147354.682",
+          "throughput_images_per_s": "16.965867429987735"
+        },
+        {
+          "backend": "onnxruntime",
+          "samples": "2500",
+          "mean_ms": "33.830707600000004",
+          "std_ms": "4.8131295850519376",
+          "min_ms": "26.4314",
+          "p50_ms": "33.6678",
+          "p95_ms": "40.942835",
+          "p99_ms": "43.09592099999998",
+          "max_ms": "93.6005",
+          "wall_ms": "84597.07",
+          "throughput_images_per_s": "29.551850909257258"
+        }
+      ],
+      "metadata": [
+        {
+          "path": "cpu_20261214T150029_860837Z/metadata.json",
+          "sha256": "c79f9d21ee7832eb952e31ea661b636a66f5084d18175a0be7a756b221af7287",
+          "fields": {
+            "status": "passed",
+            "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+            "platform": "Windows-11-10.0.26200-SP0",
+            "versions": {
+              "torch": "2.15.0+cpu",
+              "torchvision": "0.29.2+cpu",
+              "ultralytics": "8.4.228",
+              "onnx": "1.23.2",
+              "onnxruntime": "1.32.0",
+              "numpy": "2.5.4",
+              "Pillow": "13.0.0"
+            },
+            "model_files.pytorch.sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+            "model_files.onnxruntime.sha256": "a3f5d4e73644d1f0b8f7fc3dc589a946e43b147dffb36a1b91a9a9208a3a88ed",
+            "image_file.sha256": "af8a44ba709cd44dfe3579d11bc671afdeb78fd9c92a3ede5d032055657e69a2",
+            "tensor_sha256": "dd7bef074fbdb392aa8543bce2b1d941c6f4c96efa921389ca88c8b9b4124551",
+            "input_shape": [
+              1,
+              3,
+              640,
+              640
+            ],
+            "threads": 4,
+            "rounds": 5,
+            "onnxruntime.providers": [
+              "CPUExecutionProvider"
+            ],
+            "scope": "Sequential NumPy-to-NumPy FP32 raw inference; one image; no preprocessing, postprocessing, load or HTTP"
+          },
+          "top_level_keys": [
+            "status",
+            "run_id",
+            "python",
+            "platform",
+            "processor",
+            "logical_cpu_count",
+            "versions",
+            "model_files",
+            "image_file",
+            "tensor_sha256",
+            "input_shape",
+            "dtype",
+            "threads",
+            "warmup_per_block",
+            "untimed_contract_checks_per_block",
+            "iterations_per_block",
+            "rounds",
+            "pytorch",
+            "onnxruntime",
+            "scope",
+            "order"
+          ]
+        }
+      ],
+      "parity_files": [
+        {
+          "path": "cpu_20261214T150029_860837Z/parity.json",
+          "sha256": "03a4ed4ff2ab1a2c87eadccd7776008e3358a0b88b6ef3ea73a56a682e0f8e02",
+          "records": 5,
+          "explicit_pass_flags": 5,
+          "passed": 5
+        }
+      ]
+    },
+    {
+      "summary_path": "gpu_backends_20261214T151112_160981Z/summary.csv",
+      "summary_sha256": "25d619697cbe1e91a87b4b0986e4dc560ee619630baa8d91aaee2a55fba0ef9c",
+      "issues": [],
+      "columns": [
+        "device",
+        "samples",
+        "mean_ms",
+        "std_ms",
+        "min_ms",
+        "p50_ms",
+        "p95_ms",
+        "p99_ms",
+        "max_ms",
+        "wall_ms",
+        "throughput_images_per_s"
+      ],
+      "rows": [
+        {
+          "device": "pytorch_cuda",
+          "samples": "2500",
+          "mean_ms": "10.365628200000002",
+          "std_ms": "1.898759896155583",
+          "min_ms": "8.9959",
+          "p50_ms": "9.64985",
+          "p95_ms": "14.098794999999994",
+          "p99_ms": "17.958938999999994",
+          "max_ms": "19.1163",
+          "wall_ms": "25922.6683",
+          "throughput_images_per_s": "96.4406893251803"
+        },
+        {
+          "device": "ort_cuda",
+          "samples": "2500",
+          "mean_ms": "6.3349419199999994",
+          "std_ms": "0.8057131135948536",
+          "min_ms": "5.5808",
+          "p50_ms": "6.01865",
+          "p95_ms": "8.06515",
+          "p99_ms": "9.823898999999995",
+          "max_ms": "13.1613",
+          "wall_ms": "15846.6487",
+          "throughput_images_per_s": "157.7620635964499"
+        }
+      ],
+      "metadata": [
+        {
+          "path": "gpu_backends_20261214T151112_160981Z/metadata.json",
+          "sha256": "892a7ce106cfa6182048044bc075fbc1d4b9e1e485de7598a15ec019bb05619f",
+          "fields": {
+            "status": "passed",
+            "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+            "platform": "Windows-11-10.0.26200-SP0",
+            "versions": {
+              "numpy": "2.5.4",
+              "nvidia-cublas": "13.11.0.59",
+              "nvidia-cuda-nvrtc": "13.5.79",
+              "nvidia-cuda-runtime": "13.5.76",
+              "nvidia-cudnn-cu13": "9.29.0.40",
+              "nvidia-cufft": "12.5.0.65",
+              "nvidia-curand": "10.4.5.76",
+              "nvidia-nvjitlink": "13.5.79",
+              "onnxruntime-gpu": "1.32.0",
+              "pillow": "13.0.0"
+            },
+            "model_sha256": {
+              "onnx": "a3f5d4e73644d1f0b8f7fc3dc589a946e43b147dffb36a1b91a9a9208a3a88ed",
+              "pytorch": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1"
+            },
+            "image_sha256": "af8a44ba709cd44dfe3579d11bc671afdeb78fd9c92a3ede5d032055657e69a2",
+            "tensor_sha256": "dd7bef074fbdb392aa8543bce2b1d941c6f4c96efa921389ca88c8b9b4124551",
+            "input_shape": [
+              1,
+              3,
+              640,
+              640
+            ],
+            "threads": 4,
+            "rounds": 5,
+            "postprocessing": {
+              "confidence": 0.5,
+              "iou_threshold": 0.45,
+              "max_det": 300
+            },
+            "scope": "Sequential CPU NumPy input/output FP32 raw inference, includes CUDA H2D/D2H; excludes setup, warmup, profiling, preprocessing, NMS and HTTP"
+          },
+          "top_level_keys": [
+            "status",
+            "python",
+            "platform",
+            "processor",
+            "logical_cpu_count",
+            "versions",
+            "model_sha256",
+            "torch_python",
+            "image_sha256",
+            "tensor_sha256",
+            "input_shape",
+            "dtype",
+            "transform",
+            "threads",
+            "warmup_per_block",
+            "iterations_per_block",
+            "rounds",
+            "order",
+            "postprocessing",
+            "ort_graph_optimization",
+            "execution_mode",
+            "inter_op_threads",
+            "scope",
+            "nvidia_smi",
+            "device_runs"
+          ]
+        }
+      ],
+      "parity_files": [
+        {
+          "path": "gpu_backends_20261214T151112_160981Z/backend_parity.json",
+          "sha256": "447a9f6098fb5a49610101de41075fe19440bc5d6803c80398800f70e8e64148",
+          "records": 5,
+          "explicit_pass_flags": 0,
+          "passed": 0
+        }
+      ]
+    },
+    {
+      "summary_path": "graph_cpu_20261214T151244_851196Z/summary.csv",
+      "summary_sha256": "ea408c41dc0af0c4e367fbe4abdeb9be018872edea47e40622031eae9dd3c3af",
+      "issues": [],
+      "columns": [
+        "level",
+        "samples",
+        "mean_ms",
+        "std_ms",
+        "min_ms",
+        "p50_ms",
+        "p95_ms",
+        "p99_ms",
+        "max_ms",
+        "wall_ms",
+        "throughput_images_per_s",
+        "speedup_vs_disabled"
+      ],
+      "rows": [
+        {
+          "level": "disabled",
+          "samples": "2500",
+          "mean_ms": "60.25333364",
+          "std_ms": "5.643759158532578",
+          "min_ms": "41.9056",
+          "p50_ms": "59.12005",
+          "p95_ms": "68.79143499999999",
+          "p99_ms": "81.06106499999989",
+          "max_ms": "160.1673",
+          "wall_ms": "150655.36239999998",
+          "throughput_images_per_s": "16.594165386309545",
+          "speedup_vs_disabled": "1.0"
+        },
+        {
+          "level": "basic",
+          "samples": "2500",
+          "mean_ms": "60.076439199999996",
+          "std_ms": "4.354504238380227",
+          "min_ms": "51.9889",
+          "p50_ms": "59.16205",
+          "p95_ms": "67.17359499999999",
+          "p99_ms": "78.20537799999988",
+          "max_ms": "104.7266",
+          "wall_ms": "150211.9589",
+          "throughput_images_per_s": "16.643148909763667",
+          "speedup_vs_disabled": "1.0029444894263975"
+        },
+        {
+          "level": "extended",
+          "samples": "2500",
+          "mean_ms": "51.92266328",
+          "std_ms": "4.3005384597879885",
+          "min_ms": "32.2871",
+          "p50_ms": "51.21855",
+          "p95_ms": "58.44806",
+          "p99_ms": "67.72382799999995",
+          "max_ms": "105.3192",
+          "wall_ms": "129828.9676",
+          "throughput_images_per_s": "19.256103211899838",
+          "speedup_vs_disabled": "1.1604438184358097"
+        },
+        {
+          "level": "all",
+          "samples": "2500",
+          "mean_ms": "44.171282",
+          "std_ms": "4.1351730615300735",
+          "min_ms": "27.9286",
+          "p50_ms": "43.367599999999996",
+          "p95_ms": "49.987705",
+          "p99_ms": "60.10037099999993",
+          "max_ms": "91.4442",
+          "wall_ms": "110448.9773",
+          "throughput_images_per_s": "22.634885909441554",
+          "speedup_vs_disabled": "1.364083877846244"
+        }
+      ],
+      "metadata": [
+        {
+          "path": "graph_cpu_20261214T151244_851196Z/metadata.json",
+          "sha256": "67ecc3acb6b11758480bdc79079bcaf17cc2604d223c1afb6ef5f94fd7cf16ee",
+          "fields": {
+            "status": "passed",
+            "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+            "platform": "Windows-11-10.0.26200-SP0",
+            "versions": {
+              "numpy": "2.5.4",
+              "nvidia-cublas": "13.11.0.59",
+              "nvidia-cuda-nvrtc": "13.5.79",
+              "nvidia-cuda-runtime": "13.5.76",
+              "nvidia-cudnn-cu13": "9.29.0.40",
+              "nvidia-cufft": "12.5.0.65",
+              "nvidia-curand": "10.4.5.76",
+              "nvidia-nvjitlink": "13.5.79",
+              "onnx": "1.23.2",
+              "onnxconverter-common": "1.16.0",
+              "onnxruntime-gpu": "1.32.0",
+              "pillow": "13.0.0"
+            },
+            "model_sha256": "a3f5d4e73644d1f0b8f7fc3dc589a946e43b147dffb36a1b91a9a9208a3a88ed",
+            "image_sha256": "af8a44ba709cd44dfe3579d11bc671afdeb78fd9c92a3ede5d032055657e69a2",
+            "tensor_sha256": "dd7bef074fbdb392aa8543bce2b1d941c6f4c96efa921389ca88c8b9b4124551",
+            "input_shape": [
+              1,
+              3,
+              640,
+              640
+            ],
+            "threads": 4,
+            "rounds": 5,
+            "postprocessing": {
+              "confidence": 0.5,
+              "iou_threshold": 0.45,
+              "max_det": 300
+            },
+            "scope": "Sequential CPU NumPy input/output FP32 raw inference; CUDA includes H2D/D2H; excludes setup, graph serialization, profiling, warmup, preprocessing, NMS and HTTP"
+          },
+          "top_level_keys": [
+            "status",
+            "device",
+            "python",
+            "platform",
+            "processor",
+            "logical_cpu_count",
+            "versions",
+            "model_sha256",
+            "image_sha256",
+            "tensor_sha256",
+            "input_shape",
+            "dtype",
+            "transform",
+            "threads",
+            "warmup_per_block",
+            "iterations_per_block",
+            "rounds",
+            "levels",
+            "order",
+            "postprocessing",
+            "execution_mode",
+            "inter_op_threads",
+            "scope",
+            "original_graph",
+            "runs",
+            "nvidia_smi"
+          ]
+        }
+      ],
+      "parity_files": [
+        {
+          "path": "graph_cpu_20261214T151244_851196Z/graph_parity.json",
+          "sha256": "22ca490a8d19e48cfe0c7714d7ccbcc1c5dfd01ddc82d8aad036c1f239424a77",
+          "records": 15,
+          "explicit_pass_flags": 15,
+          "passed": 15
+        }
+      ]
+    },
+    {
+      "summary_path": "graph_cuda_20261214T152440_684447Z/summary.csv",
+      "summary_sha256": "cd36d0ac2dadd0753316f98ecb7f742528b85db39c3f2b86ad63928d44b149e9",
+      "issues": [],
+      "columns": [
+        "level",
+        "samples",
+        "mean_ms",
+        "std_ms",
+        "min_ms",
+        "p50_ms",
+        "p95_ms",
+        "p99_ms",
+        "max_ms",
+        "wall_ms",
+        "throughput_images_per_s",
+        "speedup_vs_disabled"
+      ],
+      "rows": [
+        {
+          "level": "disabled",
+          "samples": "2500",
+          "mean_ms": "7.4974244799999985",
+          "std_ms": "1.3916847709940385",
+          "min_ms": "6.5035",
+          "p50_ms": "6.9990000000000006",
+          "p95_ms": "9.684140000000001",
+          "p99_ms": "12.457932999999999",
+          "max_ms": "39.2688",
+          "wall_ms": "18753.4944",
+          "throughput_images_per_s": "133.3084888968746",
+          "speedup_vs_disabled": "1.0"
+        },
+        {
+          "level": "basic",
+          "samples": "2500",
+          "mean_ms": "7.44264636",
+          "std_ms": "1.3934090677180015",
+          "min_ms": "6.4561",
+          "p50_ms": "6.9797",
+          "p95_ms": "9.539615",
+          "p99_ms": "12.375866999999985",
+          "max_ms": "40.5228",
+          "wall_ms": "18616.9558",
+          "throughput_images_per_s": "134.2861865740692",
+          "speedup_vs_disabled": "1.0073600326215149"
+        },
+        {
+          "level": "extended",
+          "samples": "2500",
+          "mean_ms": "6.34038416",
+          "std_ms": "0.7996963554081601",
+          "min_ms": "5.6252",
+          "p50_ms": "6.03595",
+          "p95_ms": "8.040714999999999",
+          "p99_ms": "10.253326",
+          "max_ms": "11.2818",
+          "wall_ms": "15860.4078",
+          "throughput_images_per_s": "157.62520305436283",
+          "speedup_vs_disabled": "1.1824874157152014"
+        },
+        {
+          "level": "all",
+          "samples": "2500",
+          "mean_ms": "6.39158088",
+          "std_ms": "0.9339428222125943",
+          "min_ms": "5.6011",
+          "p50_ms": "6.03345",
+          "p95_ms": "8.193755",
+          "p99_ms": "10.309612999999999",
+          "max_ms": "12.7326",
+          "wall_ms": "15988.2584",
+          "throughput_images_per_s": "156.3647482705183",
+          "speedup_vs_disabled": "1.1730156624412453"
+        }
+      ],
+      "metadata": [
+        {
+          "path": "graph_cuda_20261214T152440_684447Z/metadata.json",
+          "sha256": "6a328419973bedb3cbd3297ed560135462aeebea141fdd131d3a4cc6ad88f5ad",
+          "fields": {
+            "status": "passed",
+            "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+            "platform": "Windows-11-10.0.26200-SP0",
+            "versions": {
+              "numpy": "2.5.4",
+              "nvidia-cublas": "13.11.0.59",
+              "nvidia-cuda-nvrtc": "13.5.79",
+              "nvidia-cuda-runtime": "13.5.76",
+              "nvidia-cudnn-cu13": "9.29.0.40",
+              "nvidia-cufft": "12.5.0.65",
+              "nvidia-curand": "10.4.5.76",
+              "nvidia-nvjitlink": "13.5.79",
+              "onnx": "1.23.2",
+              "onnxconverter-common": "1.16.0",
+              "onnxruntime-gpu": "1.32.0",
+              "pillow": "13.0.0"
+            },
+            "model_sha256": "a3f5d4e73644d1f0b8f7fc3dc589a946e43b147dffb36a1b91a9a9208a3a88ed",
+            "image_sha256": "af8a44ba709cd44dfe3579d11bc671afdeb78fd9c92a3ede5d032055657e69a2",
+            "tensor_sha256": "dd7bef074fbdb392aa8543bce2b1d941c6f4c96efa921389ca88c8b9b4124551",
+            "input_shape": [
+              1,
+              3,
+              640,
+              640
+            ],
+            "threads": 4,
+            "rounds": 5,
+            "postprocessing": {
+              "confidence": 0.5,
+              "iou_threshold": 0.45,
+              "max_det": 300
+            },
+            "scope": "Sequential CPU NumPy input/output FP32 raw inference; CUDA includes H2D/D2H; excludes setup, graph serialization, profiling, warmup, preprocessing, NMS and HTTP"
+          },
+          "top_level_keys": [
+            "status",
+            "device",
+            "python",
+            "platform",
+            "processor",
+            "logical_cpu_count",
+            "versions",
+            "model_sha256",
+            "image_sha256",
+            "tensor_sha256",
+            "input_shape",
+            "dtype",
+            "transform",
+            "threads",
+            "warmup_per_block",
+            "iterations_per_block",
+            "rounds",
+            "levels",
+            "order",
+            "postprocessing",
+            "execution_mode",
+            "inter_op_threads",
+            "scope",
+            "original_graph",
+            "runs",
+            "nvidia_smi"
+          ]
+        }
+      ],
+      "parity_files": [
+        {
+          "path": "graph_cuda_20261214T152440_684447Z/graph_parity.json",
+          "sha256": "9cf3a9d485b812d38f65bf8fe1b64613cb8d6e341c1a0a9f5aff395f3bf4130d",
+          "records": 15,
+          "explicit_pass_flags": 15,
+          "passed": 15
+        }
+      ]
+    },
+    {
+      "summary_path": "io_binding_20261214T152659_147870Z/summary.csv",
+      "summary_sha256": "40e7a71b1486221601a8931fe0f065262c58ae819ab31f3ef6d604ea50d5e0be",
+      "issues": [],
+      "columns": [
+        "mode",
+        "samples",
+        "mean_ms",
+        "std_ms",
+        "min_ms",
+        "p50_ms",
+        "p95_ms",
+        "p99_ms",
+        "max_ms",
+        "wall_ms",
+        "throughput_images_per_s",
+        "latency_ratio_vs_session_run",
+        "h2d_per_iteration",
+        "d2h_per_iteration",
+        "same_host_io_scope"
+      ],
+      "rows": [
+        {
+          "mode": "session_run",
+          "samples": "2500",
+          "mean_ms": "6.676434719996178",
+          "std_ms": "1.2288783572263302",
+          "min_ms": "5.61809999999241",
+          "p50_ms": "6.170249999968291",
+          "p95_ms": "9.69837000025108",
+          "p99_ms": "11.271041000127278",
+          "max_ms": "14.933099999780097",
+          "wall_ms": "16695.71890000043",
+          "throughput_images_per_s": "149.7389848843188",
+          "latency_ratio_vs_session_run": "1.0",
+          "h2d_per_iteration": "True",
+          "d2h_per_iteration": "True",
+          "same_host_io_scope": "True"
+        },
+        {
+          "mode": "bound_host_io",
+          "samples": "2500",
+          "mean_ms": "7.255257319999873",
+          "std_ms": "1.8185806359520287",
+          "min_ms": "6.004300000313378",
+          "p50_ms": "6.646699999919292",
+          "p95_ms": "10.76693000018167",
+          "p99_ms": "12.32591699999828",
+          "max_ms": "41.93870000017341",
+          "wall_ms": "18142.763999999715",
+          "throughput_images_per_s": "137.7959830156",
+          "latency_ratio_vs_session_run": "0.9202202520911132",
+          "h2d_per_iteration": "True",
+          "d2h_per_iteration": "True",
+          "same_host_io_scope": "True"
+        },
+        {
+          "mode": "bound_resident_input",
+          "samples": "2500",
+          "mean_ms": "6.0456225600057225",
+          "std_ms": "1.304499959114721",
+          "min_ms": "4.938900000070134",
+          "p50_ms": "5.50640000005842",
+          "p95_ms": "8.954079999716663",
+          "p99_ms": "11.018902999730926",
+          "max_ms": "20.530000000235304",
+          "wall_ms": "15118.224999999711",
+          "throughput_images_per_s": "165.36332803619788",
+          "latency_ratio_vs_session_run": "1.104341968710309",
+          "h2d_per_iteration": "False",
+          "d2h_per_iteration": "True",
+          "same_host_io_scope": "False"
+        },
+        {
+          "mode": "bound_resident_io",
+          "samples": "2500",
+          "mean_ms": "4.990624200005004",
+          "std_ms": "1.0669830811672862",
+          "min_ms": "3.94319999986692",
+          "p50_ms": "4.585200000065015",
+          "p95_ms": "7.896329999766744",
+          "p99_ms": "9.018671000058013",
+          "max_ms": "13.2235999999466",
+          "wall_ms": "12480.715599999712",
+          "throughput_images_per_s": "200.30902715226182",
+          "latency_ratio_vs_session_run": "1.3377955246539066",
+          "h2d_per_iteration": "False",
+          "d2h_per_iteration": "False",
+          "same_host_io_scope": "False"
+        }
+      ],
+      "metadata": [
+        {
+          "path": "io_binding_20261214T152659_147870Z/metadata.json",
+          "sha256": "c87744c409bddc34df4dbdc776c3563a0aeb986db0f1968a8ec3919e9a0e1287",
+          "fields": {
+            "status": "passed",
+            "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+            "platform": "Windows-11-10.0.26200-SP0",
+            "versions": {
+              "numpy": "2.5.4",
+              "nvidia-cublas": "13.11.0.59",
+              "nvidia-cuda-nvrtc": "13.5.79",
+              "nvidia-cuda-runtime": "13.5.76",
+              "nvidia-cudnn-cu13": "9.29.0.40",
+              "nvidia-cufft": "12.5.0.65",
+              "nvidia-curand": "10.4.5.76",
+              "nvidia-nvjitlink": "13.5.79",
+              "onnx": "1.23.2",
+              "onnxconverter-common": "1.16.0",
+              "onnxruntime-gpu": "1.32.0",
+              "pillow": "13.0.0"
+            },
+            "model_sha256": "a3f5d4e73644d1f0b8f7fc3dc589a946e43b147dffb36a1b91a9a9208a3a88ed",
+            "image_sha256": "af8a44ba709cd44dfe3579d11bc671afdeb78fd9c92a3ede5d032055657e69a2",
+            "tensor_sha256": "dd7bef074fbdb392aa8543bce2b1d941c6f4c96efa921389ca88c8b9b4124551",
+            "input_shape": [
+              1,
+              3,
+              640,
+              640
+            ],
+            "threads": 4,
+            "rounds": 5,
+            "postprocessing": {
+              "confidence": 0.5,
+              "iou_threshold": 0.45,
+              "max_det": 300
+            },
+            "scope": "Sequential synchronized FP32 raw inference; mode-specific transfer scope; resident modes use fixed preloaded input; excludes setup, profiling, warmup, preprocessing, NMS and HTTP"
+          },
+          "top_level_keys": [
+            "status",
+            "device",
+            "python",
+            "platform",
+            "processor",
+            "logical_cpu_count",
+            "versions",
+            "model_sha256",
+            "image_sha256",
+            "tensor_sha256",
+            "input_shape",
+            "dtype",
+            "transform",
+            "threads",
+            "warmup_per_block",
+            "iterations_per_block",
+            "rounds",
+            "modes",
+            "order",
+            "postprocessing",
+            "execution_mode",
+            "inter_op_threads",
+            "scope",
+            "graph_optimization",
+            "runs",
+            "nvidia_smi"
+          ]
+        }
+      ],
+      "parity_files": [
+        {
+          "path": "io_binding_20261214T152659_147870Z/io_parity.json",
+          "sha256": "c644359c9fd82266716689ceae4087caf3671ec7d1327af43589929aa1611809",
+          "records": 15,
+          "explicit_pass_flags": 15,
+          "passed": 15
+        }
+      ]
+    },
+    {
+      "summary_path": "ort_devices_20261214T150740_310899Z/summary.csv",
+      "summary_sha256": "c33107dfc9496d905aff21b587ccde665990fe17f41ab38891da73d6e62a66a6",
+      "issues": [],
+      "columns": [
+        "device",
+        "samples",
+        "mean_ms",
+        "std_ms",
+        "min_ms",
+        "p50_ms",
+        "p95_ms",
+        "p99_ms",
+        "max_ms",
+        "wall_ms",
+        "throughput_images_per_s"
+      ],
+      "rows": [
+        {
+          "device": "cpu",
+          "samples": "2500",
+          "mean_ms": "44.27987628",
+          "std_ms": "5.550752008703087",
+          "min_ms": "26.4275",
+          "p50_ms": "43.3905",
+          "p95_ms": "52.710444999999986",
+          "p99_ms": "63.650396999999806",
+          "max_ms": "115.775",
+          "wall_ms": "110721.4989",
+          "throughput_images_per_s": "22.57917409750673"
+        },
+        {
+          "device": "cuda",
+          "samples": "2500",
+          "mean_ms": "6.601038679999999",
+          "std_ms": "1.1948459285363355",
+          "min_ms": "5.5743",
+          "p50_ms": "6.0716",
+          "p95_ms": "9.837504999999997",
+          "p99_ms": "10.718079999999995",
+          "max_ms": "12.1903",
+          "wall_ms": "16513.8577",
+          "throughput_images_per_s": "151.3880066921008"
+        }
+      ],
+      "metadata": [
+        {
+          "path": "ort_devices_20261214T150740_310899Z/metadata.json",
+          "sha256": "f40974640ad243f620797ff701d56e2929ad4ade9b7da87089857b3b15bdb731",
+          "fields": {
+            "status": "passed",
+            "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+            "platform": "Windows-11-10.0.26200-SP0",
+            "versions": {
+              "numpy": "2.5.4",
+              "nvidia-cublas": "13.11.0.59",
+              "nvidia-cuda-nvrtc": "13.5.79",
+              "nvidia-cuda-runtime": "13.5.76",
+              "nvidia-cudnn-cu13": "9.29.0.40",
+              "nvidia-cufft": "12.5.0.65",
+              "nvidia-curand": "10.4.5.76",
+              "nvidia-nvjitlink": "13.5.79",
+              "onnxruntime-gpu": "1.32.0",
+              "pillow": "13.0.0"
+            },
+            "model_sha256": "a3f5d4e73644d1f0b8f7fc3dc589a946e43b147dffb36a1b91a9a9208a3a88ed",
+            "image_sha256": "af8a44ba709cd44dfe3579d11bc671afdeb78fd9c92a3ede5d032055657e69a2",
+            "tensor_sha256": "dd7bef074fbdb392aa8543bce2b1d941c6f4c96efa921389ca88c8b9b4124551",
+            "input_shape": [
+              1,
+              3,
+              640,
+              640
+            ],
+            "threads": 4,
+            "rounds": 5,
+            "postprocessing": {
+              "confidence": 0.5,
+              "iou_threshold": 0.45,
+              "max_det": 300
+            },
+            "scope": "Sequential CPU NumPy input/output raw inference, includes CUDA H2D/D2H; excludes setup, warmup, profiling, preprocessing, NMS and HTTP"
+          },
+          "top_level_keys": [
+            "status",
+            "python",
+            "platform",
+            "processor",
+            "logical_cpu_count",
+            "versions",
+            "model_sha256",
+            "image_sha256",
+            "tensor_sha256",
+            "input_shape",
+            "dtype",
+            "transform",
+            "threads",
+            "warmup_per_block",
+            "iterations_per_block",
+            "rounds",
+            "order",
+            "postprocessing",
+            "graph_optimization",
+            "execution_mode",
+            "inter_op_threads",
+            "scope",
+            "nvidia_smi",
+            "device_runs"
+          ]
+        }
+      ],
+      "parity_files": [
+        {
+          "path": "ort_devices_20261214T150740_310899Z/device_parity.json",
+          "sha256": "b6365bfaecd89da3c8c4aee5426301575ad81a3309d3bdb885da19e4096964b7",
+          "records": 5,
+          "explicit_pass_flags": 0,
+          "passed": 0
+        }
+      ]
+    },
+    {
+      "summary_path": "trt_fp32_20261214T154329_236915Z/summary.csv",
+      "summary_sha256": "3d72292ff3ab2d8b9d96c84fc7e7153d9a7c9f0ce64cc87959aaaedece40e4f3",
+      "issues": [],
+      "columns": [
+        "mode",
+        "scope",
+        "samples",
+        "mean_ms",
+        "std_ms",
+        "min_ms",
+        "p50_ms",
+        "p95_ms",
+        "p99_ms",
+        "max_ms",
+        "wall_ms",
+        "throughput_images_per_s",
+        "speedup_vs_ort_same_scope"
+      ],
+      "rows": [
+        {
+          "mode": "ort_host",
+          "scope": "host",
+          "samples": "2500",
+          "mean_ms": "6.621545959997457",
+          "std_ms": "1.1931071424045594",
+          "min_ms": "5.573700000240933",
+          "p50_ms": "6.16009999976086",
+          "p95_ms": "8.865450000075722",
+          "p99_ms": "11.87727099962103",
+          "max_ms": "16.286100000797887",
+          "wall_ms": "16558.410700000422",
+          "throughput_images_per_s": "150.98067352562623",
+          "speedup_vs_ort_same_scope": "1.0"
+        },
+        {
+          "mode": "trt_host",
+          "scope": "host",
+          "samples": "2500",
+          "mean_ms": "4.7906132799958865",
+          "std_ms": "0.5936658787679444",
+          "min_ms": "4.250299999512208",
+          "p50_ms": "4.545499999949243",
+          "p95_ms": "5.966544999864709",
+          "p99_ms": "6.8313670001134295",
+          "max_ms": "9.65269999960583",
+          "wall_ms": "11979.886099999021",
+          "throughput_images_per_s": "208.68311928276216",
+          "speedup_vs_ort_same_scope": "1.382191709701757"
+        },
+        {
+          "mode": "ort_resident",
+          "scope": "resident",
+          "samples": "2500",
+          "mean_ms": "4.707699280001544",
+          "std_ms": "0.5863835583632154",
+          "min_ms": "3.9918000002217013",
+          "p50_ms": "4.5146499996917555",
+          "p95_ms": "5.927785000176299",
+          "p99_ms": "7.398762000057095",
+          "max_ms": "8.89409999945201",
+          "wall_ms": "11772.598700001254",
+          "throughput_images_per_s": "212.35753156180664",
+          "speedup_vs_ort_same_scope": "1.0"
+        },
+        {
+          "mode": "trt_resident",
+          "scope": "resident",
+          "samples": "2500",
+          "mean_ms": "3.228444960000343",
+          "std_ms": "0.7071246273569728",
+          "min_ms": "2.740599999924598",
+          "p50_ms": "3.089149999595975",
+          "p95_ms": "4.107509999903414",
+          "p99_ms": "4.662667000293366",
+          "max_ms": "32.956600000034086",
+          "wall_ms": "8073.687300000529",
+          "throughput_images_per_s": "309.64786064972276",
+          "speedup_vs_ort_same_scope": "1.4581940650464251"
+        }
+      ],
+      "metadata": [
+        {
+          "path": "trt_fp32_20261214T154329_236915Z/metadata.json",
+          "sha256": "472a152c2d25a6bd87f54ad4874c984c8165dacfe69f40406ce770f91c537a31",
+          "fields": {
+            "status": "passed",
+            "platform": "Windows-11-10.0.26200-SP0",
+            "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+            "engine_build_report.status": "passed",
+            "engine_build_report.platform": "Windows-11-10.0.26200-SP0",
+            "engine_build_report.versions": {
+              "cuda-bindings": "13.5.1",
+              "cuda-core": "1.3.1",
+              "cuda-pathfinder": "1.9.1",
+              "cuda-python": "13.5.1",
+              "numpy": "2.5.4",
+              "pillow": "13.0.0",
+              "tensorrt_cu13": "11.5.0.63",
+              "tensorrt_cu13_bindings": "11.5.0.63",
+              "tensorrt_cu13_libs": "11.5.0.63"
+            },
+            "engine_build_report.model_sha256": "a3f5d4e73644d1f0b8f7fc3dc589a946e43b147dffb36a1b91a9a9208a3a88ed",
+            "engine_build_report.image_sha256": "af8a44ba709cd44dfe3579d11bc671afdeb78fd9c92a3ede5d032055657e69a2",
+            "engine_build_report.tensor_sha256": "dd7bef074fbdb392aa8543bce2b1d941c6f4c96efa921389ca88c8b9b4124551",
+            "engine_build_report.engine_sha256": "136651e27f384bb9e60b4dc6178af73166c6c6cba964983b7e60c2f18a8161d9",
+            "engine_build_report.engine_bytes": 167294380,
+            "engine_build_report.precision": "FP32 network",
+            "engine_build_report.tf32_enabled": false,
+            "engine_build_report.device_id": 0,
+            "engine_build_report.build_ms": 58624.68010000157,
+            "engine_build_report.input_shape": [
+              1,
+              3,
+              640,
+              640
+            ],
+            "engine_build_report.output_shape": [
+              1,
+              84,
+              8400
+            ],
+            "engine_build_report.output_dtype": "float32",
+            "engine_build_report.scope": "Single synchronized run with H2D and D2H; not a benchmark; no parity or NMS",
+            "rounds": 5,
+            "postprocessing": {
+              "confidence": 0.5,
+              "iou_threshold": 0.45,
+              "max_det": 300
+            },
+            "scope": "Sequential synchronized FP32; host includes both H2D and D2H; resident excludes both; no setup, warmup, profiling, preprocessing, NMS or HTTP. TRT reuses pageable host output; ORT session.run returns NumPy output. No CUDA Graph."
+          },
+          "top_level_keys": [
+            "status",
+            "platform",
+            "python",
+            "engine_build_report",
+            "engine_path",
+            "ort_threads",
+            "warmup_per_block",
+            "iterations_per_block",
+            "rounds",
+            "order",
+            "transform",
+            "postprocessing",
+            "scope",
+            "runs",
+            "ort_versions",
+            "nvidia_smi"
+          ]
+        }
+      ],
+      "parity_files": [
+        {
+          "path": "trt_fp32_20261214T154329_236915Z/backend_parity.json",
+          "sha256": "7ecff4ecced1be4ed53dad3f925b48fdb47cbd5e9c108a68b1ab9d0f5e88fa6e",
+          "records": 25,
+          "explicit_pass_flags": 25,
+          "passed": 25
+        }
+      ]
+    },
+    {
+      "summary_path": "trt_precision_20261214T154601_265941Z/summary.csv",
+      "summary_sha256": "44209f7467916c7f506929dc949fe518fe8f0afcddc3f6be57ef07518e465ffc",
+      "issues": [],
+      "columns": [
+        "mode",
+        "precision",
+        "scope",
+        "engine_bytes",
+        "samples",
+        "mean_ms",
+        "std_ms",
+        "min_ms",
+        "p50_ms",
+        "p95_ms",
+        "p99_ms",
+        "max_ms",
+        "wall_ms",
+        "throughput_images_per_s",
+        "speedup_vs_fp32_same_scope",
+        "latency_reduction_percent_vs_fp32"
+      ],
+      "rows": [
+        {
+          "mode": "fp32_host",
+          "precision": "fp32",
+          "scope": "host",
+          "engine_bytes": "167294380",
+          "samples": "2500",
+          "mean_ms": "5.040893399994457",
+          "std_ms": "1.1673993843541501",
+          "min_ms": "4.216199999973469",
+          "p50_ms": "4.615450000073906",
+          "p95_ms": "6.894064999914911",
+          "p99_ms": "10.282833999872281",
+          "max_ms": "19.12090000041644",
+          "wall_ms": "12606.031800000892",
+          "throughput_images_per_s": "198.31776086744625",
+          "speedup_vs_fp32_same_scope": "1.0",
+          "latency_reduction_percent_vs_fp32": "0.0"
+        },
+        {
+          "mode": "mixed_host",
+          "precision": "mixed",
+          "scope": "host",
+          "engine_bytes": "88295588",
+          "samples": "2500",
+          "mean_ms": "4.040736200011088",
+          "std_ms": "1.0909352673689565",
+          "min_ms": "3.246000000217464",
+          "p50_ms": "3.6249499999030377",
+          "p95_ms": "6.398274999673953",
+          "p99_ms": "8.750126000722958",
+          "max_ms": "11.907099999916682",
+          "wall_ms": "10105.301199999303",
+          "throughput_images_per_s": "247.3949019946256",
+          "speedup_vs_fp32_same_scope": "1.24751855861826",
+          "latency_reduction_percent_vs_fp32": "19.84087185784308"
+        },
+        {
+          "mode": "fp32_resident",
+          "precision": "fp32",
+          "scope": "resident",
+          "engine_bytes": "167294380",
+          "samples": "2500",
+          "mean_ms": "3.2628224400032195",
+          "std_ms": "0.554641479753075",
+          "min_ms": "2.7137000006405287",
+          "p50_ms": "3.101250000327127",
+          "p95_ms": "4.277559999718504",
+          "p99_ms": "5.486232999683096",
+          "max_ms": "10.957800000142015",
+          "wall_ms": "8159.366999999293",
+          "throughput_images_per_s": "306.3963172633633",
+          "speedup_vs_fp32_same_scope": "1.0",
+          "latency_reduction_percent_vs_fp32": "0.0"
+        },
+        {
+          "mode": "mixed_resident",
+          "precision": "mixed",
+          "scope": "resident",
+          "engine_bytes": "88295588",
+          "samples": "2500",
+          "mean_ms": "2.2650118799992924",
+          "std_ms": "0.8256992398047639",
+          "min_ms": "1.6815999997561448",
+          "p50_ms": "1.974050000171701",
+          "p95_ms": "3.964234999693867",
+          "p99_ms": "6.079265999924237",
+          "max_ms": "9.34380000035162",
+          "wall_ms": "5665.675299999748",
+          "throughput_images_per_s": "441.2536666194251",
+          "speedup_vs_fp32_same_scope": "1.440532152972301",
+          "latency_reduction_percent_vs_fp32": "30.581209316524827"
+        }
+      ],
+      "metadata": [
+        {
+          "path": "trt_precision_20261214T154601_265941Z/metadata.json",
+          "sha256": "304d1a81a3de7d0cca91e012e7a7ceaaf88e8a8dca38969ecfed94f2443a48d5",
+          "fields": {
+            "status": "passed",
+            "platform": "Windows-11-10.0.26200-SP0",
+            "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+            "fp32_smoke.status": "passed",
+            "fp32_smoke.platform": "Windows-11-10.0.26200-SP0",
+            "fp32_smoke.versions": {
+              "cuda-bindings": "13.5.1",
+              "cuda-core": "1.3.1",
+              "cuda-pathfinder": "1.9.1",
+              "cuda-python": "13.5.1",
+              "numpy": "2.5.4",
+              "pillow": "13.0.0",
+              "tensorrt_cu13": "11.5.0.63",
+              "tensorrt_cu13_bindings": "11.5.0.63",
+              "tensorrt_cu13_libs": "11.5.0.63"
+            },
+            "fp32_smoke.model_sha256": "a3f5d4e73644d1f0b8f7fc3dc589a946e43b147dffb36a1b91a9a9208a3a88ed",
+            "fp32_smoke.image_sha256": "af8a44ba709cd44dfe3579d11bc671afdeb78fd9c92a3ede5d032055657e69a2",
+            "fp32_smoke.tensor_sha256": "dd7bef074fbdb392aa8543bce2b1d941c6f4c96efa921389ca88c8b9b4124551",
+            "fp32_smoke.engine_sha256": "136651e27f384bb9e60b4dc6178af73166c6c6cba964983b7e60c2f18a8161d9",
+            "fp32_smoke.engine_bytes": 167294380,
+            "fp32_smoke.precision": "FP32 network",
+            "fp32_smoke.tf32_enabled": false,
+            "fp32_smoke.device_id": 0,
+            "fp32_smoke.build_ms": 58624.68010000157,
+            "fp32_smoke.input_shape": [
+              1,
+              3,
+              640,
+              640
+            ],
+            "fp32_smoke.output_shape": [
+              1,
+              84,
+              8400
+            ],
+            "fp32_smoke.output_dtype": "float32",
+            "fp32_smoke.scope": "Single synchronized run with H2D and D2H; not a benchmark; no parity or NMS",
+            "mixed_smoke.status": "passed",
+            "mixed_smoke.precision": "explicit mixed FP16/FP32 network; FP32 I/O",
+            "mixed_smoke.platform": "Windows-11-10.0.26200-SP0",
+            "mixed_smoke.versions": {
+              "cuda-bindings": "13.5.1",
+              "cuda-core": "1.3.1",
+              "cuda-pathfinder": "1.9.1",
+              "cuda-python": "13.5.1",
+              "numpy": "2.5.4",
+              "pillow": "13.0.0",
+              "tensorrt_cu13": "11.5.0.63",
+              "tensorrt_cu13_bindings": "11.5.0.63",
+              "tensorrt_cu13_libs": "11.5.0.63"
+            },
+            "mixed_smoke.tf32_enabled": false,
+            "mixed_smoke.device_id": 0,
+            "mixed_smoke.source_model_sha256": "a3f5d4e73644d1f0b8f7fc3dc589a946e43b147dffb36a1b91a9a9208a3a88ed",
+            "mixed_smoke.mixed_model_sha256": "f3a0fac93312b71f1c0e852e5c0ad8e544ee10b9121d736776cd9b6350d9a1f8",
+            "mixed_smoke.image_sha256": "af8a44ba709cd44dfe3579d11bc671afdeb78fd9c92a3ede5d032055657e69a2",
+            "mixed_smoke.tensor_sha256": "dd7bef074fbdb392aa8543bce2b1d941c6f4c96efa921389ca88c8b9b4124551",
+            "mixed_smoke.fp32_engine_sha256": "136651e27f384bb9e60b4dc6178af73166c6c6cba964983b7e60c2f18a8161d9",
+            "mixed_smoke.postprocessing": {
+              "confidence": 0.5,
+              "iou_threshold": 0.45,
+              "max_det": 300
+            },
+            "mixed_smoke.scope": "Smoke test only. FP32 raw tolerance is diagnostic, not mixed-precision acceptance. Single synchronized host run; not a benchmark.",
+            "mixed_smoke.build_ms": 100861.96099999506,
+            "mixed_smoke.engine_sha256": "067f3b618ab0c4e23e71136e986b2bec37953753d18edd0bac4fd465060a31df",
+            "mixed_smoke.engine_bytes": 88295588,
+            "mixed_smoke.input_shape": [
+              1,
+              3,
+              640,
+              640
+            ],
+            "mixed_smoke.output_shape": [
+              1,
+              84,
+              8400
+            ],
+            "mixed_smoke.output_dtype": "float32",
+            "conversion.status": "passed",
+            "conversion.source_model_sha256": "a3f5d4e73644d1f0b8f7fc3dc589a946e43b147dffb36a1b91a9a9208a3a88ed",
+            "conversion.mixed_model_sha256": "f3a0fac93312b71f1c0e852e5c0ad8e544ee10b9121d736776cd9b6350d9a1f8",
+            "rounds": 5,
+            "postprocessing": {
+              "confidence": 0.5,
+              "iou_threshold": 0.45,
+              "max_det": 300
+            },
+            "scope": "Sequential synchronized native TensorRT; FP32 I/O in both engines; host includes H2D and D2H with reusable pageable host output; resident uses preloaded fixed input and device output; no build, setup, warmup, profiling, preprocessing, NMS, HTTP or CUDA Graph in timing."
+          },
+          "top_level_keys": [
+            "status",
+            "platform",
+            "python",
+            "fp32_smoke",
+            "mixed_smoke",
+            "conversion",
+            "fp32_engine_path",
+            "mixed_engine_path",
+            "warmup_per_block",
+            "iterations_per_block",
+            "rounds",
+            "order",
+            "transform",
+            "postprocessing",
+            "mixed_detection_acceptance",
+            "scope",
+            "runs",
+            "nvidia_smi"
+          ]
+        }
+      ],
+      "parity_files": [
+        {
+          "path": "trt_precision_20261214T154601_265941Z/precision_parity.json",
+          "sha256": "add86331c79097eca764ead5e99463946a4a6b718bba225b2145c5730cdde107",
+          "records": 30,
+          "explicit_pass_flags": 30,
+          "passed": 30
+        }
+      ]
+    }
+  ]
+}

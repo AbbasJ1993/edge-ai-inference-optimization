@@ -1,0 +1,14 @@
+include PACKAGE_README.md
+prune scripts
+prune tests
+prune weights
+prune test_data
+prune benchmark_results
+prune docs
+prune ci_reports
+prune build
+prune dist
+prune .venv*
+prune .edge-inference-env
+prune edge-inference-*
+global-exclude *.py[cod] *.pt *.pth *.onnx *.engine *.plan *.dll *.so *.pyd

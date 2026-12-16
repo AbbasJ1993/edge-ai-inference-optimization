@@ -1,0 +1,21 @@
+# Stable text line endings across Windows and Linux.
+* text=auto
+*.py text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+.coveragerc text eol=lf
+MANIFEST.in text eol=lf
+
+# Preserve exact bytes of recorded benchmark evidence (SHA256 provenance).
+/docs/benchmark_results/**/*.csv -text diff
+/docs/benchmark_results/**/*.json -text diff
+/docs/reports/**/*.json -text diff
+/docs/figures/figure_manifest.json -text diff
+*.png binary
+*.jpg binary
+*.jpeg binary

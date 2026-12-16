@@ -1,0 +1,4 @@
+tensorrt-cu13==11.5.0.63
+cuda-python==13.5.1
+numpy==2.5.4
+Pillow==13.0.0

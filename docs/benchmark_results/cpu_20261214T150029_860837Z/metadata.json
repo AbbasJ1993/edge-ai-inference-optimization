@@ -1,0 +1,82 @@
+{
+  "status": "passed",
+  "run_id": "20261214T150029_860837Z",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "logical_cpu_count": 8,
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "ultralytics": "8.4.228",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "numpy": "2.5.4",
+    "Pillow": "13.0.0"
+  },
+  "model_files": {
+    "pytorch": {
+      "name": "yolo11n.pt",
+      "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1"
+    },
+    "onnxruntime": {
+      "name": "yolo11n.onnx",
+      "sha256": "a3f5d4e73644d1f0b8f7fc3dc589a946e43b147dffb36a1b91a9a9208a3a88ed"
+    }
+  },
+  "image_file": {
+    "name": "ai_generated_car.jpg",
+    "sha256": "af8a44ba709cd44dfe3579d11bc671afdeb78fd9c92a3ede5d032055657e69a2"
+  },
+  "tensor_sha256": "dd7bef074fbdb392aa8543bce2b1d941c6f4c96efa921389ca88c8b9b4124551",
+  "input_shape": [
+    1,
+    3,
+    640,
+    640
+  ],
+  "dtype": "float32",
+  "threads": 4,
+  "warmup_per_block": 50,
+  "untimed_contract_checks_per_block": 1,
+  "iterations_per_block": 500,
+  "rounds": 5,
+  "pytorch": {
+    "device": "cpu",
+    "fused": true,
+    "inference_mode": true,
+    "compiled": false,
+    "inter_op_threads": 1
+  },
+  "onnxruntime": {
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "graph_optimization": "ORT_ENABLE_ALL",
+    "execution_mode": "ORT_SEQUENTIAL",
+    "inter_op_threads": 1
+  },
+  "scope": "Sequential NumPy-to-NumPy FP32 raw inference; one image; no preprocessing, postprocessing, load or HTTP",
+  "order": [
+    [
+      "pytorch",
+      "onnxruntime"
+    ],
+    [
+      "onnxruntime",
+      "pytorch"
+    ],
+    [
+      "pytorch",
+      "onnxruntime"
+    ],
+    [
+      "onnxruntime",
+      "pytorch"
+    ],
+    [
+      "pytorch",
+      "onnxruntime"
+    ]
+  ]
+}

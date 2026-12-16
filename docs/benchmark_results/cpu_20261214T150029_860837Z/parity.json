@@ -1,0 +1,112 @@
+[
+  {
+    "round": 1,
+    "boxes": {
+      "atol": 0.01,
+      "rtol": 0.0001,
+      "max_abs_error": 0.017303466796875,
+      "mean_abs_error": 0.00011888164139929272,
+      "mismatched_values": 0,
+      "total_values": 33600,
+      "passed": true
+    },
+    "class_scores": {
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "max_abs_error": 4.76837158203125e-07,
+      "mean_abs_error": 2.631804786993679e-08,
+      "mismatched_values": 0,
+      "total_values": 672000,
+      "passed": true
+    },
+    "passed": true
+  },
+  {
+    "round": 2,
+    "boxes": {
+      "atol": 0.01,
+      "rtol": 0.0001,
+      "max_abs_error": 0.017303466796875,
+      "mean_abs_error": 0.00011888164139929272,
+      "mismatched_values": 0,
+      "total_values": 33600,
+      "passed": true
+    },
+    "class_scores": {
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "max_abs_error": 4.76837158203125e-07,
+      "mean_abs_error": 2.631804786993679e-08,
+      "mismatched_values": 0,
+      "total_values": 672000,
+      "passed": true
+    },
+    "passed": true
+  },
+  {
+    "round": 3,
+    "boxes": {
+      "atol": 0.01,
+      "rtol": 0.0001,
+      "max_abs_error": 0.017303466796875,
+      "mean_abs_error": 0.00011888164139929272,
+      "mismatched_values": 0,
+      "total_values": 33600,
+      "passed": true
+    },
+    "class_scores": {
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "max_abs_error": 4.76837158203125e-07,
+      "mean_abs_error": 2.631804786993679e-08,
+      "mismatched_values": 0,
+      "total_values": 672000,
+      "passed": true
+    },
+    "passed": true
+  },
+  {
+    "round": 4,
+    "boxes": {
+      "atol": 0.01,
+      "rtol": 0.0001,
+      "max_abs_error": 0.017303466796875,
+      "mean_abs_error": 0.00011888164139929272,
+      "mismatched_values": 0,
+      "total_values": 33600,
+      "passed": true
+    },
+    "class_scores": {
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "max_abs_error": 4.76837158203125e-07,
+      "mean_abs_error": 2.631804786993679e-08,
+      "mismatched_values": 0,
+      "total_values": 672000,
+      "passed": true
+    },
+    "passed": true
+  },
+  {
+    "round": 5,
+    "boxes": {
+      "atol": 0.01,
+      "rtol": 0.0001,
+      "max_abs_error": 0.017303466796875,
+      "mean_abs_error": 0.00011888164139929272,
+      "mismatched_values": 0,
+      "total_values": 33600,
+      "passed": true
+    },
+    "class_scores": {
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "max_abs_error": 4.76837158203125e-07,
+      "mean_abs_error": 2.631804786993679e-08,
+      "mismatched_values": 0,
+      "total_values": 672000,
+      "passed": true
+    },
+    "passed": true
+  }
+]

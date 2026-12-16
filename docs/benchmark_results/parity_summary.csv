@@ -1,0 +1,9 @@
+experiment,records,passed,unknown,fp32_diagnostic_failures,verification
+cpu,5,5,0,0,source_verified
+gpu_backends,5,5,0,0,source_verified
+ort_devices,5,5,0,0,source_verified
+graph_cpu,15,15,0,0,source_verified
+graph_cuda,15,15,0,0,source_verified
+io_binding,15,15,0,0,source_verified
+trt_fp32,25,25,0,0,source_verified
+trt_precision,30,30,0,10,source_verified

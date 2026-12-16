@@ -1,0 +1,7 @@
+[run]
+branch = True
+source = edge_ai
+
+[report]
+show_missing = True
+precision = 2

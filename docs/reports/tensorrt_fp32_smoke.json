@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "tensorrt_version": "11.5.0.63",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "versions": {
+    "cuda-bindings": "13.5.1",
+    "cuda-core": "1.3.1",
+    "cuda-pathfinder": "1.9.1",
+    "cuda-python": "13.5.1",
+    "numpy": "2.5.4",
+    "pillow": "13.0.0",
+    "tensorrt_cu13": "11.5.0.63",
+    "tensorrt_cu13_bindings": "11.5.0.63",
+    "tensorrt_cu13_libs": "11.5.0.63"
+  },
+  "model_sha256": "a3f5d4e73644d1f0b8f7fc3dc589a946e43b147dffb36a1b91a9a9208a3a88ed",
+  "image_sha256": "af8a44ba709cd44dfe3579d11bc671afdeb78fd9c92a3ede5d032055657e69a2",
+  "tensor_sha256": "dd7bef074fbdb392aa8543bce2b1d941c6f4c96efa921389ca88c8b9b4124551",
+  "engine_sha256": "136651e27f384bb9e60b4dc6178af73166c6c6cba964983b7e60c2f18a8161d9",
+  "engine_bytes": 167294380,
+  "precision": "FP32 network",
+  "tf32_enabled": false,
+  "device_id": 0,
+  "workspace_mib": 1024,
+  "build_ms": 58624.68010000157,
+  "first_run_host_io_ms": 7.851800000935327,
+  "input_shape": [
+    1,
+    3,
+    640,
+    640
+  ],
+  "output_shape": [
+    1,
+    84,
+    8400
+  ],
+  "output_dtype": "float32",
+  "scope": "Single synchronized run with H2D and D2H; not a benchmark; no parity or NMS",
+  "input_name": "images",
+  "output_name": "output0",
+  "engine_layers": 318
+}

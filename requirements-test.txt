@@ -1,0 +1,2 @@
+# CPU-only coverage tooling; install in an isolated test environment.
+coverage==7.13.3

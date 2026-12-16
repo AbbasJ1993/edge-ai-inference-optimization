@@ -1,0 +1,120 @@
+{
+  "status": "passed",
+  "source_model_sha256": "a3f5d4e73644d1f0b8f7fc3dc589a946e43b147dffb36a1b91a9a9208a3a88ed",
+  "source_model_bytes": 10701975,
+  "onnx_version": "1.23.2",
+  "converter_version": "1.16.0",
+  "keep_io_types": true,
+  "blocked_ops": [
+    "ArrayFeatureExtractor",
+    "Binarizer",
+    "CastMap",
+    "CategoryMapper",
+    "CumSum",
+    "DictVectorizer",
+    "Div",
+    "Exp",
+    "FeatureVectorizer",
+    "Imputer",
+    "LabelEncoder",
+    "LinearClassifier",
+    "LinearRegressor",
+    "Log",
+    "Max",
+    "Min",
+    "NonMaxSuppression",
+    "Normalizer",
+    "OneHotEncoder",
+    "Pow",
+    "RandomUniformLike",
+    "Range",
+    "ReduceL2",
+    "ReduceMax",
+    "ReduceMean",
+    "ReduceMin",
+    "ReduceSum",
+    "Resize",
+    "RoiAlign",
+    "SVMClassifier",
+    "SVMRegressor",
+    "Scaler",
+    "Softmax",
+    "TopK",
+    "TreeEnsembleClassifier",
+    "TreeEnsembleRegressor",
+    "Upsample",
+    "ZipMap"
+  ],
+  "min_positive_val": 1e-07,
+  "max_finite_val": 10000.0,
+  "source_graph": {
+    "nodes": 355,
+    "operators": {
+      "Conv": 88,
+      "Sigmoid": 78,
+      "Mul": 81,
+      "Constant": 29,
+      "Split": 10,
+      "Add": 17,
+      "Concat": 21,
+      "MaxPool": 3,
+      "Reshape": 11,
+      "Transpose": 3,
+      "MatMul": 2,
+      "Softmax": 2,
+      "Resize": 2,
+      "Shape": 1,
+      "Gather": 1,
+      "Div": 2,
+      "Slice": 2,
+      "Sub": 2
+    },
+    "initializer_types": {
+      "FLOAT": 175
+    },
+    "value_info_types": {},
+    "cast_targets": {}
+  },
+  "conversion_warnings": [
+    "the float32 number 2.650986548335954e-11 will be truncated to 1e-07",
+    "the float32 number -2.650986548335954e-11 will be truncated to -1e-07"
+  ],
+  "mixed_graph": {
+    "nodes": 370,
+    "operators": {
+      "Constant": 29,
+      "Cast": 15,
+      "Conv": 88,
+      "Sigmoid": 78,
+      "Mul": 81,
+      "Split": 10,
+      "Add": 17,
+      "Concat": 21,
+      "MaxPool": 3,
+      "Reshape": 11,
+      "Transpose": 3,
+      "MatMul": 2,
+      "Softmax": 2,
+      "Resize": 2,
+      "Shape": 1,
+      "Gather": 1,
+      "Div": 2,
+      "Slice": 2,
+      "Sub": 2
+    },
+    "initializer_types": {
+      "FLOAT16": 175
+    },
+    "value_info_types": {
+      "FLOAT16": 339,
+      "INT64": 28,
+      "FLOAT": 13
+    },
+    "cast_targets": {
+      "FLOAT16": 6,
+      "FLOAT": 9
+    }
+  },
+  "mixed_model_sha256": "f3a0fac93312b71f1c0e852e5c0ad8e544ee10b9121d736776cd9b6350d9a1f8",
+  "mixed_model_bytes": 5410622
+}

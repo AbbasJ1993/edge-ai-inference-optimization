@@ -1,0 +1,547 @@
+{
+  "original": {
+    "node_count": 355,
+    "operators": {
+      "ai.onnx::Add": 17,
+      "ai.onnx::Concat": 21,
+      "ai.onnx::Constant": 29,
+      "ai.onnx::Conv": 88,
+      "ai.onnx::Div": 2,
+      "ai.onnx::Gather": 1,
+      "ai.onnx::MatMul": 2,
+      "ai.onnx::MaxPool": 3,
+      "ai.onnx::Mul": 81,
+      "ai.onnx::Reshape": 11,
+      "ai.onnx::Resize": 2,
+      "ai.onnx::Shape": 1,
+      "ai.onnx::Sigmoid": 78,
+      "ai.onnx::Slice": 2,
+      "ai.onnx::Softmax": 2,
+      "ai.onnx::Split": 10,
+      "ai.onnx::Sub": 2,
+      "ai.onnx::Transpose": 3
+    }
+  },
+  "runs": [
+    {
+      "round": 1,
+      "level": "disabled",
+      "node_count": 326,
+      "operators": {
+        "ai.onnx::Add": 17,
+        "ai.onnx::Concat": 21,
+        "ai.onnx::Conv": 88,
+        "ai.onnx::Div": 2,
+        "ai.onnx::Gather": 1,
+        "ai.onnx::MatMul": 2,
+        "ai.onnx::MaxPool": 3,
+        "ai.onnx::Mul": 81,
+        "ai.onnx::Reshape": 11,
+        "ai.onnx::Resize": 2,
+        "ai.onnx::Shape": 1,
+        "ai.onnx::Sigmoid": 78,
+        "ai.onnx::Slice": 2,
+        "ai.onnx::Softmax": 2,
+        "ai.onnx::Split": 10,
+        "ai.onnx::Sub": 2,
+        "ai.onnx::Transpose": 3
+      },
+      "profile_node_events": {
+        "CPUExecutionProvider": 326
+      }
+    },
+    {
+      "round": 1,
+      "level": "basic",
+      "node_count": 320,
+      "operators": {
+        "ai.onnx::Add": 16,
+        "ai.onnx::Concat": 21,
+        "ai.onnx::Conv": 88,
+        "ai.onnx::Div": 1,
+        "ai.onnx::MatMul": 2,
+        "ai.onnx::MaxPool": 3,
+        "ai.onnx::Mul": 79,
+        "ai.onnx::Reshape": 11,
+        "ai.onnx::Resize": 2,
+        "ai.onnx::Sigmoid": 78,
+        "ai.onnx::Slice": 2,
+        "ai.onnx::Softmax": 2,
+        "ai.onnx::Split": 10,
+        "ai.onnx::Sub": 2,
+        "ai.onnx::Transpose": 3
+      },
+      "profile_node_events": {
+        "CPUExecutionProvider": 320
+      }
+    },
+    {
+      "round": 1,
+      "level": "all",
+      "node_count": 290,
+      "operators": {
+        "ai.onnx::Add": 16,
+        "ai.onnx::Concat": 21,
+        "ai.onnx::Div": 1,
+        "ai.onnx::Mul": 1,
+        "ai.onnx::Reshape": 11,
+        "ai.onnx::Sigmoid": 1,
+        "ai.onnx::Softmax": 2,
+        "ai.onnx::Split": 11,
+        "ai.onnx::Sub": 2,
+        "ai.onnx::Transpose": 1,
+        "com.microsoft.nchwc::Conv": 88,
+        "com.microsoft.nchwc::MaxPool": 3,
+        "com.microsoft.nchwc::ReorderInput": 22,
+        "com.microsoft.nchwc::ReorderOutput": 29,
+        "com.microsoft.nchwc::Upsample": 2,
+        "com.microsoft::FusedMatMul": 2,
+        "com.microsoft::QuickGelu": 77
+      },
+      "profile_node_events": {
+        "CPUExecutionProvider": 290
+      }
+    },
+    {
+      "round": 1,
+      "level": "extended",
+      "node_count": 239,
+      "operators": {
+        "ai.onnx::Add": 16,
+        "ai.onnx::Concat": 21,
+        "ai.onnx::Conv": 88,
+        "ai.onnx::Div": 1,
+        "ai.onnx::MaxPool": 3,
+        "ai.onnx::Mul": 1,
+        "ai.onnx::Reshape": 11,
+        "ai.onnx::Resize": 2,
+        "ai.onnx::Sigmoid": 1,
+        "ai.onnx::Softmax": 2,
+        "ai.onnx::Split": 11,
+        "ai.onnx::Sub": 2,
+        "ai.onnx::Transpose": 1,
+        "com.microsoft::FusedMatMul": 2,
+        "com.microsoft::QuickGelu": 77
+      },
+      "profile_node_events": {
+        "CPUExecutionProvider": 239
+      }
+    },
+    {
+      "round": 2,
+      "level": "basic",
+      "node_count": 320,
+      "operators": {
+        "ai.onnx::Add": 16,
+        "ai.onnx::Concat": 21,
+        "ai.onnx::Conv": 88,
+        "ai.onnx::Div": 1,
+        "ai.onnx::MatMul": 2,
+        "ai.onnx::MaxPool": 3,
+        "ai.onnx::Mul": 79,
+        "ai.onnx::Reshape": 11,
+        "ai.onnx::Resize": 2,
+        "ai.onnx::Sigmoid": 78,
+        "ai.onnx::Slice": 2,
+        "ai.onnx::Softmax": 2,
+        "ai.onnx::Split": 10,
+        "ai.onnx::Sub": 2,
+        "ai.onnx::Transpose": 3
+      },
+      "profile_node_events": {
+        "CPUExecutionProvider": 320
+      }
+    },
+    {
+      "round": 2,
+      "level": "extended",
+      "node_count": 239,
+      "operators": {
+        "ai.onnx::Add": 16,
+        "ai.onnx::Concat": 21,
+        "ai.onnx::Conv": 88,
+        "ai.onnx::Div": 1,
+        "ai.onnx::MaxPool": 3,
+        "ai.onnx::Mul": 1,
+        "ai.onnx::Reshape": 11,
+        "ai.onnx::Resize": 2,
+        "ai.onnx::Sigmoid": 1,
+        "ai.onnx::Softmax": 2,
+        "ai.onnx::Split": 11,
+        "ai.onnx::Sub": 2,
+        "ai.onnx::Transpose": 1,
+        "com.microsoft::FusedMatMul": 2,
+        "com.microsoft::QuickGelu": 77
+      },
+      "profile_node_events": {
+        "CPUExecutionProvider": 239
+      }
+    },
+    {
+      "round": 2,
+      "level": "disabled",
+      "node_count": 326,
+      "operators": {
+        "ai.onnx::Add": 17,
+        "ai.onnx::Concat": 21,
+        "ai.onnx::Conv": 88,
+        "ai.onnx::Div": 2,
+        "ai.onnx::Gather": 1,
+        "ai.onnx::MatMul": 2,
+        "ai.onnx::MaxPool": 3,
+        "ai.onnx::Mul": 81,
+        "ai.onnx::Reshape": 11,
+        "ai.onnx::Resize": 2,
+        "ai.onnx::Shape": 1,
+        "ai.onnx::Sigmoid": 78,
+        "ai.onnx::Slice": 2,
+        "ai.onnx::Softmax": 2,
+        "ai.onnx::Split": 10,
+        "ai.onnx::Sub": 2,
+        "ai.onnx::Transpose": 3
+      },
+      "profile_node_events": {
+        "CPUExecutionProvider": 326
+      }
+    },
+    {
+      "round": 2,
+      "level": "all",
+      "node_count": 290,
+      "operators": {
+        "ai.onnx::Add": 16,
+        "ai.onnx::Concat": 21,
+        "ai.onnx::Div": 1,
+        "ai.onnx::Mul": 1,
+        "ai.onnx::Reshape": 11,
+        "ai.onnx::Sigmoid": 1,
+        "ai.onnx::Softmax": 2,
+        "ai.onnx::Split": 11,
+        "ai.onnx::Sub": 2,
+        "ai.onnx::Transpose": 1,
+        "com.microsoft.nchwc::Conv": 88,
+        "com.microsoft.nchwc::MaxPool": 3,
+        "com.microsoft.nchwc::ReorderInput": 22,
+        "com.microsoft.nchwc::ReorderOutput": 29,
+        "com.microsoft.nchwc::Upsample": 2,
+        "com.microsoft::FusedMatMul": 2,
+        "com.microsoft::QuickGelu": 77
+      },
+      "profile_node_events": {
+        "CPUExecutionProvider": 290
+      }
+    },
+    {
+      "round": 3,
+      "level": "extended",
+      "node_count": 239,
+      "operators": {
+        "ai.onnx::Add": 16,
+        "ai.onnx::Concat": 21,
+        "ai.onnx::Conv": 88,
+        "ai.onnx::Div": 1,
+        "ai.onnx::MaxPool": 3,
+        "ai.onnx::Mul": 1,
+        "ai.onnx::Reshape": 11,
+        "ai.onnx::Resize": 2,
+        "ai.onnx::Sigmoid": 1,
+        "ai.onnx::Softmax": 2,
+        "ai.onnx::Split": 11,
+        "ai.onnx::Sub": 2,
+        "ai.onnx::Transpose": 1,
+        "com.microsoft::FusedMatMul": 2,
+        "com.microsoft::QuickGelu": 77
+      },
+      "profile_node_events": {
+        "CPUExecutionProvider": 239
+      }
+    },
+    {
+      "round": 3,
+      "level": "all",
+      "node_count": 290,
+      "operators": {
+        "ai.onnx::Add": 16,
+        "ai.onnx::Concat": 21,
+        "ai.onnx::Div": 1,
+        "ai.onnx::Mul": 1,
+        "ai.onnx::Reshape": 11,
+        "ai.onnx::Sigmoid": 1,
+        "ai.onnx::Softmax": 2,
+        "ai.onnx::Split": 11,
+        "ai.onnx::Sub": 2,
+        "ai.onnx::Transpose": 1,
+        "com.microsoft.nchwc::Conv": 88,
+        "com.microsoft.nchwc::MaxPool": 3,
+        "com.microsoft.nchwc::ReorderInput": 22,
+        "com.microsoft.nchwc::ReorderOutput": 29,
+        "com.microsoft.nchwc::Upsample": 2,
+        "com.microsoft::FusedMatMul": 2,
+        "com.microsoft::QuickGelu": 77
+      },
+      "profile_node_events": {
+        "CPUExecutionProvider": 290
+      }
+    },
+    {
+      "round": 3,
+      "level": "basic",
+      "node_count": 320,
+      "operators": {
+        "ai.onnx::Add": 16,
+        "ai.onnx::Concat": 21,
+        "ai.onnx::Conv": 88,
+        "ai.onnx::Div": 1,
+        "ai.onnx::MatMul": 2,
+        "ai.onnx::MaxPool": 3,
+        "ai.onnx::Mul": 79,
+        "ai.onnx::Reshape": 11,
+        "ai.onnx::Resize": 2,
+        "ai.onnx::Sigmoid": 78,
+        "ai.onnx::Slice": 2,
+        "ai.onnx::Softmax": 2,
+        "ai.onnx::Split": 10,
+        "ai.onnx::Sub": 2,
+        "ai.onnx::Transpose": 3
+      },
+      "profile_node_events": {
+        "CPUExecutionProvider": 320
+      }
+    },
+    {
+      "round": 3,
+      "level": "disabled",
+      "node_count": 326,
+      "operators": {
+        "ai.onnx::Add": 17,
+        "ai.onnx::Concat": 21,
+        "ai.onnx::Conv": 88,
+        "ai.onnx::Div": 2,
+        "ai.onnx::Gather": 1,
+        "ai.onnx::MatMul": 2,
+        "ai.onnx::MaxPool": 3,
+        "ai.onnx::Mul": 81,
+        "ai.onnx::Reshape": 11,
+        "ai.onnx::Resize": 2,
+        "ai.onnx::Shape": 1,
+        "ai.onnx::Sigmoid": 78,
+        "ai.onnx::Slice": 2,
+        "ai.onnx::Softmax": 2,
+        "ai.onnx::Split": 10,
+        "ai.onnx::Sub": 2,
+        "ai.onnx::Transpose": 3
+      },
+      "profile_node_events": {
+        "CPUExecutionProvider": 326
+      }
+    },
+    {
+      "round": 4,
+      "level": "all",
+      "node_count": 290,
+      "operators": {
+        "ai.onnx::Add": 16,
+        "ai.onnx::Concat": 21,
+        "ai.onnx::Div": 1,
+        "ai.onnx::Mul": 1,
+        "ai.onnx::Reshape": 11,
+        "ai.onnx::Sigmoid": 1,
+        "ai.onnx::Softmax": 2,
+        "ai.onnx::Split": 11,
+        "ai.onnx::Sub": 2,
+        "ai.onnx::Transpose": 1,
+        "com.microsoft.nchwc::Conv": 88,
+        "com.microsoft.nchwc::MaxPool": 3,
+        "com.microsoft.nchwc::ReorderInput": 22,
+        "com.microsoft.nchwc::ReorderOutput": 29,
+        "com.microsoft.nchwc::Upsample": 2,
+        "com.microsoft::FusedMatMul": 2,
+        "com.microsoft::QuickGelu": 77
+      },
+      "profile_node_events": {
+        "CPUExecutionProvider": 290
+      }
+    },
+    {
+      "round": 4,
+      "level": "disabled",
+      "node_count": 326,
+      "operators": {
+        "ai.onnx::Add": 17,
+        "ai.onnx::Concat": 21,
+        "ai.onnx::Conv": 88,
+        "ai.onnx::Div": 2,
+        "ai.onnx::Gather": 1,
+        "ai.onnx::MatMul": 2,
+        "ai.onnx::MaxPool": 3,
+        "ai.onnx::Mul": 81,
+        "ai.onnx::Reshape": 11,
+        "ai.onnx::Resize": 2,
+        "ai.onnx::Shape": 1,
+        "ai.onnx::Sigmoid": 78,
+        "ai.onnx::Slice": 2,
+        "ai.onnx::Softmax": 2,
+        "ai.onnx::Split": 10,
+        "ai.onnx::Sub": 2,
+        "ai.onnx::Transpose": 3
+      },
+      "profile_node_events": {
+        "CPUExecutionProvider": 326
+      }
+    },
+    {
+      "round": 4,
+      "level": "extended",
+      "node_count": 239,
+      "operators": {
+        "ai.onnx::Add": 16,
+        "ai.onnx::Concat": 21,
+        "ai.onnx::Conv": 88,
+        "ai.onnx::Div": 1,
+        "ai.onnx::MaxPool": 3,
+        "ai.onnx::Mul": 1,
+        "ai.onnx::Reshape": 11,
+        "ai.onnx::Resize": 2,
+        "ai.onnx::Sigmoid": 1,
+        "ai.onnx::Softmax": 2,
+        "ai.onnx::Split": 11,
+        "ai.onnx::Sub": 2,
+        "ai.onnx::Transpose": 1,
+        "com.microsoft::FusedMatMul": 2,
+        "com.microsoft::QuickGelu": 77
+      },
+      "profile_node_events": {
+        "CPUExecutionProvider": 239
+      }
+    },
+    {
+      "round": 4,
+      "level": "basic",
+      "node_count": 320,
+      "operators": {
+        "ai.onnx::Add": 16,
+        "ai.onnx::Concat": 21,
+        "ai.onnx::Conv": 88,
+        "ai.onnx::Div": 1,
+        "ai.onnx::MatMul": 2,
+        "ai.onnx::MaxPool": 3,
+        "ai.onnx::Mul": 79,
+        "ai.onnx::Reshape": 11,
+        "ai.onnx::Resize": 2,
+        "ai.onnx::Sigmoid": 78,
+        "ai.onnx::Slice": 2,
+        "ai.onnx::Softmax": 2,
+        "ai.onnx::Split": 10,
+        "ai.onnx::Sub": 2,
+        "ai.onnx::Transpose": 3
+      },
+      "profile_node_events": {
+        "CPUExecutionProvider": 320
+      }
+    },
+    {
+      "round": 5,
+      "level": "disabled",
+      "node_count": 326,
+      "operators": {
+        "ai.onnx::Add": 17,
+        "ai.onnx::Concat": 21,
+        "ai.onnx::Conv": 88,
+        "ai.onnx::Div": 2,
+        "ai.onnx::Gather": 1,
+        "ai.onnx::MatMul": 2,
+        "ai.onnx::MaxPool": 3,
+        "ai.onnx::Mul": 81,
+        "ai.onnx::Reshape": 11,
+        "ai.onnx::Resize": 2,
+        "ai.onnx::Shape": 1,
+        "ai.onnx::Sigmoid": 78,
+        "ai.onnx::Slice": 2,
+        "ai.onnx::Softmax": 2,
+        "ai.onnx::Split": 10,
+        "ai.onnx::Sub": 2,
+        "ai.onnx::Transpose": 3
+      },
+      "profile_node_events": {
+        "CPUExecutionProvider": 326
+      }
+    },
+    {
+      "round": 5,
+      "level": "basic",
+      "node_count": 320,
+      "operators": {
+        "ai.onnx::Add": 16,
+        "ai.onnx::Concat": 21,
+        "ai.onnx::Conv": 88,
+        "ai.onnx::Div": 1,
+        "ai.onnx::MatMul": 2,
+        "ai.onnx::MaxPool": 3,
+        "ai.onnx::Mul": 79,
+        "ai.onnx::Reshape": 11,
+        "ai.onnx::Resize": 2,
+        "ai.onnx::Sigmoid": 78,
+        "ai.onnx::Slice": 2,
+        "ai.onnx::Softmax": 2,
+        "ai.onnx::Split": 10,
+        "ai.onnx::Sub": 2,
+        "ai.onnx::Transpose": 3
+      },
+      "profile_node_events": {
+        "CPUExecutionProvider": 320
+      }
+    },
+    {
+      "round": 5,
+      "level": "all",
+      "node_count": 290,
+      "operators": {
+        "ai.onnx::Add": 16,
+        "ai.onnx::Concat": 21,
+        "ai.onnx::Div": 1,
+        "ai.onnx::Mul": 1,
+        "ai.onnx::Reshape": 11,
+        "ai.onnx::Sigmoid": 1,
+        "ai.onnx::Softmax": 2,
+        "ai.onnx::Split": 11,
+        "ai.onnx::Sub": 2,
+        "ai.onnx::Transpose": 1,
+        "com.microsoft.nchwc::Conv": 88,
+        "com.microsoft.nchwc::MaxPool": 3,
+        "com.microsoft.nchwc::ReorderInput": 22,
+        "com.microsoft.nchwc::ReorderOutput": 29,
+        "com.microsoft.nchwc::Upsample": 2,
+        "com.microsoft::FusedMatMul": 2,
+        "com.microsoft::QuickGelu": 77
+      },
+      "profile_node_events": {
+        "CPUExecutionProvider": 290
+      }
+    },
+    {
+      "round": 5,
+      "level": "extended",
+      "node_count": 239,
+      "operators": {
+        "ai.onnx::Add": 16,
+        "ai.onnx::Concat": 21,
+        "ai.onnx::Conv": 88,
+        "ai.onnx::Div": 1,
+        "ai.onnx::MaxPool": 3,
+        "ai.onnx::Mul": 1,
+        "ai.onnx::Reshape": 11,
+        "ai.onnx::Resize": 2,
+        "ai.onnx::Sigmoid": 1,
+        "ai.onnx::Softmax": 2,
+        "ai.onnx::Split": 11,
+        "ai.onnx::Sub": 2,
+        "ai.onnx::Transpose": 1,
+        "com.microsoft::FusedMatMul": 2,
+        "com.microsoft::QuickGelu": 77
+      },
+      "profile_node_events": {
+        "CPUExecutionProvider": 239
+      }
+    }
+  ]
+}

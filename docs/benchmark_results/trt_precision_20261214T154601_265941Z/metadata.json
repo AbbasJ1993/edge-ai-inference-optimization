@@ -1,0 +1,800 @@
+{
+  "status": "passed",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "fp32_smoke": {
+    "status": "passed",
+    "tensorrt_version": "11.5.0.63",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "versions": {
+      "cuda-bindings": "13.5.1",
+      "cuda-core": "1.3.1",
+      "cuda-pathfinder": "1.9.1",
+      "cuda-python": "13.5.1",
+      "numpy": "2.5.4",
+      "pillow": "13.0.0",
+      "tensorrt_cu13": "11.5.0.63",
+      "tensorrt_cu13_bindings": "11.5.0.63",
+      "tensorrt_cu13_libs": "11.5.0.63"
+    },
+    "model_sha256": "a3f5d4e73644d1f0b8f7fc3dc589a946e43b147dffb36a1b91a9a9208a3a88ed",
+    "image_sha256": "af8a44ba709cd44dfe3579d11bc671afdeb78fd9c92a3ede5d032055657e69a2",
+    "tensor_sha256": "dd7bef074fbdb392aa8543bce2b1d941c6f4c96efa921389ca88c8b9b4124551",
+    "engine_sha256": "136651e27f384bb9e60b4dc6178af73166c6c6cba964983b7e60c2f18a8161d9",
+    "engine_bytes": 167294380,
+    "precision": "FP32 network",
+    "tf32_enabled": false,
+    "device_id": 0,
+    "workspace_mib": 1024,
+    "build_ms": 58624.68010000157,
+    "first_run_host_io_ms": 7.851800000935327,
+    "input_shape": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "output_shape": [
+      1,
+      84,
+      8400
+    ],
+    "output_dtype": "float32",
+    "scope": "Single synchronized run with H2D and D2H; not a benchmark; no parity or NMS",
+    "input_name": "images",
+    "output_name": "output0",
+    "engine_layers": 318
+  },
+  "mixed_smoke": {
+    "status": "passed",
+    "precision": "explicit mixed FP16/FP32 network; FP32 I/O",
+    "tensorrt_version": "11.5.0.63",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "versions": {
+      "cuda-bindings": "13.5.1",
+      "cuda-core": "1.3.1",
+      "cuda-pathfinder": "1.9.1",
+      "cuda-python": "13.5.1",
+      "numpy": "2.5.4",
+      "pillow": "13.0.0",
+      "tensorrt_cu13": "11.5.0.63",
+      "tensorrt_cu13_bindings": "11.5.0.63",
+      "tensorrt_cu13_libs": "11.5.0.63"
+    },
+    "tf32_enabled": false,
+    "device_id": 0,
+    "workspace_mib": 1024,
+    "source_model_sha256": "a3f5d4e73644d1f0b8f7fc3dc589a946e43b147dffb36a1b91a9a9208a3a88ed",
+    "mixed_model_sha256": "f3a0fac93312b71f1c0e852e5c0ad8e544ee10b9121d736776cd9b6350d9a1f8",
+    "image_sha256": "af8a44ba709cd44dfe3579d11bc671afdeb78fd9c92a3ede5d032055657e69a2",
+    "tensor_sha256": "dd7bef074fbdb392aa8543bce2b1d941c6f4c96efa921389ca88c8b9b4124551",
+    "fp32_engine_sha256": "136651e27f384bb9e60b4dc6178af73166c6c6cba964983b7e60c2f18a8161d9",
+    "fp32_engine_bytes": 167294380,
+    "postprocessing": {
+      "confidence": 0.5,
+      "iou_threshold": 0.45,
+      "max_det": 300
+    },
+    "detection_acceptance": {
+      "min_iou": 0.99,
+      "score_atol": 0.01
+    },
+    "scope": "Smoke test only. FP32 raw tolerance is diagnostic, not mixed-precision acceptance. Single synchronized host run; not a benchmark.",
+    "build_ms": 100861.96099999506,
+    "engine_sha256": "067f3b618ab0c4e23e71136e986b2bec37953753d18edd0bac4fd465060a31df",
+    "engine_bytes": 88295588,
+    "fp32_first_run_host_io_ms": 19.030899995414075,
+    "mixed_first_run_host_io_ms": 12.322700000368059,
+    "input_shape": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "output_shape": [
+      1,
+      84,
+      8400
+    ],
+    "output_dtype": "float32",
+    "input_name": "images",
+    "output_name": "output0",
+    "engine_layers": 232,
+    "fp32_tolerance_diagnostic": {
+      "boxes": {
+        "atol": 0.01,
+        "rtol": 0.0001,
+        "max_abs_error": 22.9781494140625,
+        "mean_abs_error": 0.23145083226618313,
+        "mismatched_values": 28590,
+        "total_values": 33600,
+        "passed": false
+      },
+      "class_scores": {
+        "atol": 0.0001,
+        "rtol": 0.001,
+        "max_abs_error": 0.0015721917152404785,
+        "mean_abs_error": 4.1311902979316255e-08,
+        "mismatched_values": 12,
+        "total_values": 672000,
+        "passed": false
+      },
+      "passed": false
+    },
+    "raw_errors": {
+      "boxes": {
+        "max_abs_error": 22.9781494140625,
+        "mean_abs_error": 0.23145083226618313,
+        "p95_abs_error": 0.7629463195800781,
+        "p99_abs_error": 1.4948260498046904
+      },
+      "class_scores": {
+        "max_abs_error": 0.0015721917152404785,
+        "mean_abs_error": 4.1311902979316255e-08,
+        "p95_abs_error": 4.677545604181424e-08,
+        "p99_abs_error": 1.4600944268750034e-07
+      }
+    },
+    "detection_parity": {
+      "min_iou": 0.99,
+      "score_atol": 0.01,
+      "reference_count": 1,
+      "actual_count": 1,
+      "matched_count": 1,
+      "matches": [
+        {
+          "class_id": 2,
+          "iou": 0.9987505298129479,
+          "abs_confidence_error": 0.000525355339050293,
+          "max_abs_bbox_error_px": 0.5877685546875,
+          "reference_index": 0,
+          "actual_index": 0
+        }
+      ],
+      "passed": true,
+      "both_empty": false,
+      "unmatched_reference": [],
+      "unmatched_actual": []
+    },
+    "execution_passed": true
+  },
+  "conversion": {
+    "status": "passed",
+    "source_model_sha256": "a3f5d4e73644d1f0b8f7fc3dc589a946e43b147dffb36a1b91a9a9208a3a88ed",
+    "source_model_bytes": 10701975,
+    "onnx_version": "1.23.2",
+    "converter_version": "1.16.0",
+    "keep_io_types": true,
+    "blocked_ops": [
+      "ArrayFeatureExtractor",
+      "Binarizer",
+      "CastMap",
+      "CategoryMapper",
+      "CumSum",
+      "DictVectorizer",
+      "Div",
+      "Exp",
+      "FeatureVectorizer",
+      "Imputer",
+      "LabelEncoder",
+      "LinearClassifier",
+      "LinearRegressor",
+      "Log",
+      "Max",
+      "Min",
+      "NonMaxSuppression",
+      "Normalizer",
+      "OneHotEncoder",
+      "Pow",
+      "RandomUniformLike",
+      "Range",
+      "ReduceL2",
+      "ReduceMax",
+      "ReduceMean",
+      "ReduceMin",
+      "ReduceSum",
+      "Resize",
+      "RoiAlign",
+      "SVMClassifier",
+      "SVMRegressor",
+      "Scaler",
+      "Softmax",
+      "TopK",
+      "TreeEnsembleClassifier",
+      "TreeEnsembleRegressor",
+      "Upsample",
+      "ZipMap"
+    ],
+    "min_positive_val": 1e-07,
+    "max_finite_val": 10000.0,
+    "source_graph": {
+      "nodes": 355,
+      "operators": {
+        "Conv": 88,
+        "Sigmoid": 78,
+        "Mul": 81,
+        "Constant": 29,
+        "Split": 10,
+        "Add": 17,
+        "Concat": 21,
+        "MaxPool": 3,
+        "Reshape": 11,
+        "Transpose": 3,
+        "MatMul": 2,
+        "Softmax": 2,
+        "Resize": 2,
+        "Shape": 1,
+        "Gather": 1,
+        "Div": 2,
+        "Slice": 2,
+        "Sub": 2
+      },
+      "initializer_types": {
+        "FLOAT": 175
+      },
+      "value_info_types": {},
+      "cast_targets": {}
+    },
+    "conversion_warnings": [
+      "the float32 number 2.650986548335954e-11 will be truncated to 1e-07",
+      "the float32 number -2.650986548335954e-11 will be truncated to -1e-07"
+    ],
+    "mixed_graph": {
+      "nodes": 370,
+      "operators": {
+        "Constant": 29,
+        "Cast": 15,
+        "Conv": 88,
+        "Sigmoid": 78,
+        "Mul": 81,
+        "Split": 10,
+        "Add": 17,
+        "Concat": 21,
+        "MaxPool": 3,
+        "Reshape": 11,
+        "Transpose": 3,
+        "MatMul": 2,
+        "Softmax": 2,
+        "Resize": 2,
+        "Shape": 1,
+        "Gather": 1,
+        "Div": 2,
+        "Slice": 2,
+        "Sub": 2
+      },
+      "initializer_types": {
+        "FLOAT16": 175
+      },
+      "value_info_types": {
+        "FLOAT16": 339,
+        "INT64": 28,
+        "FLOAT": 13
+      },
+      "cast_targets": {
+        "FLOAT16": 6,
+        "FLOAT": 9
+      }
+    },
+    "mixed_model_sha256": "f3a0fac93312b71f1c0e852e5c0ad8e544ee10b9121d736776cd9b6350d9a1f8",
+    "mixed_model_bytes": 5410622
+  },
+  "fp32_engine_path": "G:\\Projects\\Computer_Vision_API\\3_edge_ai_inference_optimization\\edge-ai-inference-optimization\\benchmark_results\\tensorrt_smoke_20261212T151237_020094Z\\yolo11n_fp32.engine",
+  "mixed_engine_path": "G:\\Projects\\Computer_Vision_API\\3_edge_ai_inference_optimization\\edge-ai-inference-optimization\\benchmark_results\\tensorrt_mixed_smoke_20261213T151912_595201Z\\yolo11n_mixed.engine",
+  "warmup_per_block": 50,
+  "iterations_per_block": 500,
+  "rounds": 5,
+  "order": [
+    [
+      "fp32_host",
+      "mixed_host",
+      "mixed_resident",
+      "fp32_resident"
+    ],
+    [
+      "mixed_host",
+      "fp32_resident",
+      "fp32_host",
+      "mixed_resident"
+    ],
+    [
+      "fp32_resident",
+      "mixed_resident",
+      "mixed_host",
+      "fp32_host"
+    ],
+    [
+      "mixed_resident",
+      "fp32_host",
+      "fp32_resident",
+      "mixed_host"
+    ],
+    [
+      "fp32_host",
+      "mixed_host",
+      "mixed_resident",
+      "fp32_resident"
+    ]
+  ],
+  "transform": {
+    "original_width": 1152,
+    "original_height": 600,
+    "resized_width": 640,
+    "resized_height": 333,
+    "left": 0,
+    "top": 153,
+    "size": 640
+  },
+  "postprocessing": {
+    "confidence": 0.5,
+    "iou_threshold": 0.45,
+    "max_det": 300
+  },
+  "mixed_detection_acceptance": {
+    "min_iou": 0.99,
+    "score_atol": 0.01
+  },
+  "scope": "Sequential synchronized native TensorRT; FP32 I/O in both engines; host includes H2D and D2H with reusable pageable host output; resident uses preloaded fixed input and device output; no build, setup, warmup, profiling, preprocessing, NMS, HTTP or CUDA Graph in timing.",
+  "runs": [
+    {
+      "round": 1,
+      "mode": "fp32_host",
+      "engine_sha256": "136651e27f384bb9e60b4dc6178af73166c6c6cba964983b7e60c2f18a8161d9",
+      "setup_ms": 381.6466999996919,
+      "engine_layers": 318,
+      "stable_buffer_addresses": true,
+      "changed_input_changes_output": true,
+      "restore_parity": true,
+      "last_output_parity": true,
+      "host_output_reused": true,
+      "tensorrt_version": "11.5.0.63",
+      "versions": {
+        "cuda-bindings": "13.5.1",
+        "cuda-core": "1.3.1",
+        "cuda-pathfinder": "1.9.1",
+        "cuda-python": "13.5.1",
+        "numpy": "2.5.4",
+        "tensorrt_cu13": "11.5.0.63",
+        "tensorrt_cu13_bindings": "11.5.0.63",
+        "tensorrt_cu13_libs": "11.5.0.63"
+      }
+    },
+    {
+      "round": 1,
+      "mode": "mixed_host",
+      "engine_sha256": "067f3b618ab0c4e23e71136e986b2bec37953753d18edd0bac4fd465060a31df",
+      "setup_ms": 248.73509999997623,
+      "engine_layers": 232,
+      "stable_buffer_addresses": true,
+      "changed_input_changes_output": true,
+      "restore_parity": true,
+      "last_output_parity": true,
+      "host_output_reused": true,
+      "tensorrt_version": "11.5.0.63",
+      "versions": {
+        "cuda-bindings": "13.5.1",
+        "cuda-core": "1.3.1",
+        "cuda-pathfinder": "1.9.1",
+        "cuda-python": "13.5.1",
+        "numpy": "2.5.4",
+        "tensorrt_cu13": "11.5.0.63",
+        "tensorrt_cu13_bindings": "11.5.0.63",
+        "tensorrt_cu13_libs": "11.5.0.63"
+      }
+    },
+    {
+      "round": 1,
+      "mode": "mixed_resident",
+      "engine_sha256": "067f3b618ab0c4e23e71136e986b2bec37953753d18edd0bac4fd465060a31df",
+      "setup_ms": 225.36500000023807,
+      "engine_layers": 232,
+      "stable_buffer_addresses": true,
+      "changed_input_changes_output": true,
+      "restore_parity": true,
+      "last_output_parity": true,
+      "host_output_reused": false,
+      "tensorrt_version": "11.5.0.63",
+      "versions": {
+        "cuda-bindings": "13.5.1",
+        "cuda-core": "1.3.1",
+        "cuda-pathfinder": "1.9.1",
+        "cuda-python": "13.5.1",
+        "numpy": "2.5.4",
+        "tensorrt_cu13": "11.5.0.63",
+        "tensorrt_cu13_bindings": "11.5.0.63",
+        "tensorrt_cu13_libs": "11.5.0.63"
+      }
+    },
+    {
+      "round": 1,
+      "mode": "fp32_resident",
+      "engine_sha256": "136651e27f384bb9e60b4dc6178af73166c6c6cba964983b7e60c2f18a8161d9",
+      "setup_ms": 314.2220999998244,
+      "engine_layers": 318,
+      "stable_buffer_addresses": true,
+      "changed_input_changes_output": true,
+      "restore_parity": true,
+      "last_output_parity": true,
+      "host_output_reused": false,
+      "tensorrt_version": "11.5.0.63",
+      "versions": {
+        "cuda-bindings": "13.5.1",
+        "cuda-core": "1.3.1",
+        "cuda-pathfinder": "1.9.1",
+        "cuda-python": "13.5.1",
+        "numpy": "2.5.4",
+        "tensorrt_cu13": "11.5.0.63",
+        "tensorrt_cu13_bindings": "11.5.0.63",
+        "tensorrt_cu13_libs": "11.5.0.63"
+      }
+    },
+    {
+      "round": 2,
+      "mode": "mixed_host",
+      "engine_sha256": "067f3b618ab0c4e23e71136e986b2bec37953753d18edd0bac4fd465060a31df",
+      "setup_ms": 209.70889999989595,
+      "engine_layers": 232,
+      "stable_buffer_addresses": true,
+      "changed_input_changes_output": true,
+      "restore_parity": true,
+      "last_output_parity": true,
+      "host_output_reused": true,
+      "tensorrt_version": "11.5.0.63",
+      "versions": {
+        "cuda-bindings": "13.5.1",
+        "cuda-core": "1.3.1",
+        "cuda-pathfinder": "1.9.1",
+        "cuda-python": "13.5.1",
+        "numpy": "2.5.4",
+        "tensorrt_cu13": "11.5.0.63",
+        "tensorrt_cu13_bindings": "11.5.0.63",
+        "tensorrt_cu13_libs": "11.5.0.63"
+      }
+    },
+    {
+      "round": 2,
+      "mode": "fp32_resident",
+      "engine_sha256": "136651e27f384bb9e60b4dc6178af73166c6c6cba964983b7e60c2f18a8161d9",
+      "setup_ms": 315.8495999996376,
+      "engine_layers": 318,
+      "stable_buffer_addresses": true,
+      "changed_input_changes_output": true,
+      "restore_parity": true,
+      "last_output_parity": true,
+      "host_output_reused": false,
+      "tensorrt_version": "11.5.0.63",
+      "versions": {
+        "cuda-bindings": "13.5.1",
+        "cuda-core": "1.3.1",
+        "cuda-pathfinder": "1.9.1",
+        "cuda-python": "13.5.1",
+        "numpy": "2.5.4",
+        "tensorrt_cu13": "11.5.0.63",
+        "tensorrt_cu13_bindings": "11.5.0.63",
+        "tensorrt_cu13_libs": "11.5.0.63"
+      }
+    },
+    {
+      "round": 2,
+      "mode": "fp32_host",
+      "engine_sha256": "136651e27f384bb9e60b4dc6178af73166c6c6cba964983b7e60c2f18a8161d9",
+      "setup_ms": 341.0297000000355,
+      "engine_layers": 318,
+      "stable_buffer_addresses": true,
+      "changed_input_changes_output": true,
+      "restore_parity": true,
+      "last_output_parity": true,
+      "host_output_reused": true,
+      "tensorrt_version": "11.5.0.63",
+      "versions": {
+        "cuda-bindings": "13.5.1",
+        "cuda-core": "1.3.1",
+        "cuda-pathfinder": "1.9.1",
+        "cuda-python": "13.5.1",
+        "numpy": "2.5.4",
+        "tensorrt_cu13": "11.5.0.63",
+        "tensorrt_cu13_bindings": "11.5.0.63",
+        "tensorrt_cu13_libs": "11.5.0.63"
+      }
+    },
+    {
+      "round": 2,
+      "mode": "mixed_resident",
+      "engine_sha256": "067f3b618ab0c4e23e71136e986b2bec37953753d18edd0bac4fd465060a31df",
+      "setup_ms": 217.42169999924954,
+      "engine_layers": 232,
+      "stable_buffer_addresses": true,
+      "changed_input_changes_output": true,
+      "restore_parity": true,
+      "last_output_parity": true,
+      "host_output_reused": false,
+      "tensorrt_version": "11.5.0.63",
+      "versions": {
+        "cuda-bindings": "13.5.1",
+        "cuda-core": "1.3.1",
+        "cuda-pathfinder": "1.9.1",
+        "cuda-python": "13.5.1",
+        "numpy": "2.5.4",
+        "tensorrt_cu13": "11.5.0.63",
+        "tensorrt_cu13_bindings": "11.5.0.63",
+        "tensorrt_cu13_libs": "11.5.0.63"
+      }
+    },
+    {
+      "round": 3,
+      "mode": "fp32_resident",
+      "engine_sha256": "136651e27f384bb9e60b4dc6178af73166c6c6cba964983b7e60c2f18a8161d9",
+      "setup_ms": 365.3619999995499,
+      "engine_layers": 318,
+      "stable_buffer_addresses": true,
+      "changed_input_changes_output": true,
+      "restore_parity": true,
+      "last_output_parity": true,
+      "host_output_reused": false,
+      "tensorrt_version": "11.5.0.63",
+      "versions": {
+        "cuda-bindings": "13.5.1",
+        "cuda-core": "1.3.1",
+        "cuda-pathfinder": "1.9.1",
+        "cuda-python": "13.5.1",
+        "numpy": "2.5.4",
+        "tensorrt_cu13": "11.5.0.63",
+        "tensorrt_cu13_bindings": "11.5.0.63",
+        "tensorrt_cu13_libs": "11.5.0.63"
+      }
+    },
+    {
+      "round": 3,
+      "mode": "mixed_resident",
+      "engine_sha256": "067f3b618ab0c4e23e71136e986b2bec37953753d18edd0bac4fd465060a31df",
+      "setup_ms": 225.13740000067628,
+      "engine_layers": 232,
+      "stable_buffer_addresses": true,
+      "changed_input_changes_output": true,
+      "restore_parity": true,
+      "last_output_parity": true,
+      "host_output_reused": false,
+      "tensorrt_version": "11.5.0.63",
+      "versions": {
+        "cuda-bindings": "13.5.1",
+        "cuda-core": "1.3.1",
+        "cuda-pathfinder": "1.9.1",
+        "cuda-python": "13.5.1",
+        "numpy": "2.5.4",
+        "tensorrt_cu13": "11.5.0.63",
+        "tensorrt_cu13_bindings": "11.5.0.63",
+        "tensorrt_cu13_libs": "11.5.0.63"
+      }
+    },
+    {
+      "round": 3,
+      "mode": "mixed_host",
+      "engine_sha256": "067f3b618ab0c4e23e71136e986b2bec37953753d18edd0bac4fd465060a31df",
+      "setup_ms": 214.0025999997306,
+      "engine_layers": 232,
+      "stable_buffer_addresses": true,
+      "changed_input_changes_output": true,
+      "restore_parity": true,
+      "last_output_parity": true,
+      "host_output_reused": true,
+      "tensorrt_version": "11.5.0.63",
+      "versions": {
+        "cuda-bindings": "13.5.1",
+        "cuda-core": "1.3.1",
+        "cuda-pathfinder": "1.9.1",
+        "cuda-python": "13.5.1",
+        "numpy": "2.5.4",
+        "tensorrt_cu13": "11.5.0.63",
+        "tensorrt_cu13_bindings": "11.5.0.63",
+        "tensorrt_cu13_libs": "11.5.0.63"
+      }
+    },
+    {
+      "round": 3,
+      "mode": "fp32_host",
+      "engine_sha256": "136651e27f384bb9e60b4dc6178af73166c6c6cba964983b7e60c2f18a8161d9",
+      "setup_ms": 313.6675000005198,
+      "engine_layers": 318,
+      "stable_buffer_addresses": true,
+      "changed_input_changes_output": true,
+      "restore_parity": true,
+      "last_output_parity": true,
+      "host_output_reused": true,
+      "tensorrt_version": "11.5.0.63",
+      "versions": {
+        "cuda-bindings": "13.5.1",
+        "cuda-core": "1.3.1",
+        "cuda-pathfinder": "1.9.1",
+        "cuda-python": "13.5.1",
+        "numpy": "2.5.4",
+        "tensorrt_cu13": "11.5.0.63",
+        "tensorrt_cu13_bindings": "11.5.0.63",
+        "tensorrt_cu13_libs": "11.5.0.63"
+      }
+    },
+    {
+      "round": 4,
+      "mode": "mixed_resident",
+      "engine_sha256": "067f3b618ab0c4e23e71136e986b2bec37953753d18edd0bac4fd465060a31df",
+      "setup_ms": 231.25230000005104,
+      "engine_layers": 232,
+      "stable_buffer_addresses": true,
+      "changed_input_changes_output": true,
+      "restore_parity": true,
+      "last_output_parity": true,
+      "host_output_reused": false,
+      "tensorrt_version": "11.5.0.63",
+      "versions": {
+        "cuda-bindings": "13.5.1",
+        "cuda-core": "1.3.1",
+        "cuda-pathfinder": "1.9.1",
+        "cuda-python": "13.5.1",
+        "numpy": "2.5.4",
+        "tensorrt_cu13": "11.5.0.63",
+        "tensorrt_cu13_bindings": "11.5.0.63",
+        "tensorrt_cu13_libs": "11.5.0.63"
+      }
+    },
+    {
+      "round": 4,
+      "mode": "fp32_host",
+      "engine_sha256": "136651e27f384bb9e60b4dc6178af73166c6c6cba964983b7e60c2f18a8161d9",
+      "setup_ms": 378.16790000033507,
+      "engine_layers": 318,
+      "stable_buffer_addresses": true,
+      "changed_input_changes_output": true,
+      "restore_parity": true,
+      "last_output_parity": true,
+      "host_output_reused": true,
+      "tensorrt_version": "11.5.0.63",
+      "versions": {
+        "cuda-bindings": "13.5.1",
+        "cuda-core": "1.3.1",
+        "cuda-pathfinder": "1.9.1",
+        "cuda-python": "13.5.1",
+        "numpy": "2.5.4",
+        "tensorrt_cu13": "11.5.0.63",
+        "tensorrt_cu13_bindings": "11.5.0.63",
+        "tensorrt_cu13_libs": "11.5.0.63"
+      }
+    },
+    {
+      "round": 4,
+      "mode": "fp32_resident",
+      "engine_sha256": "136651e27f384bb9e60b4dc6178af73166c6c6cba964983b7e60c2f18a8161d9",
+      "setup_ms": 309.85080000027665,
+      "engine_layers": 318,
+      "stable_buffer_addresses": true,
+      "changed_input_changes_output": true,
+      "restore_parity": true,
+      "last_output_parity": true,
+      "host_output_reused": false,
+      "tensorrt_version": "11.5.0.63",
+      "versions": {
+        "cuda-bindings": "13.5.1",
+        "cuda-core": "1.3.1",
+        "cuda-pathfinder": "1.9.1",
+        "cuda-python": "13.5.1",
+        "numpy": "2.5.4",
+        "tensorrt_cu13": "11.5.0.63",
+        "tensorrt_cu13_bindings": "11.5.0.63",
+        "tensorrt_cu13_libs": "11.5.0.63"
+      }
+    },
+    {
+      "round": 4,
+      "mode": "mixed_host",
+      "engine_sha256": "067f3b618ab0c4e23e71136e986b2bec37953753d18edd0bac4fd465060a31df",
+      "setup_ms": 224.14670000034675,
+      "engine_layers": 232,
+      "stable_buffer_addresses": true,
+      "changed_input_changes_output": true,
+      "restore_parity": true,
+      "last_output_parity": true,
+      "host_output_reused": true,
+      "tensorrt_version": "11.5.0.63",
+      "versions": {
+        "cuda-bindings": "13.5.1",
+        "cuda-core": "1.3.1",
+        "cuda-pathfinder": "1.9.1",
+        "cuda-python": "13.5.1",
+        "numpy": "2.5.4",
+        "tensorrt_cu13": "11.5.0.63",
+        "tensorrt_cu13_bindings": "11.5.0.63",
+        "tensorrt_cu13_libs": "11.5.0.63"
+      }
+    },
+    {
+      "round": 5,
+      "mode": "fp32_host",
+      "engine_sha256": "136651e27f384bb9e60b4dc6178af73166c6c6cba964983b7e60c2f18a8161d9",
+      "setup_ms": 330.4861000005985,
+      "engine_layers": 318,
+      "stable_buffer_addresses": true,
+      "changed_input_changes_output": true,
+      "restore_parity": true,
+      "last_output_parity": true,
+      "host_output_reused": true,
+      "tensorrt_version": "11.5.0.63",
+      "versions": {
+        "cuda-bindings": "13.5.1",
+        "cuda-core": "1.3.1",
+        "cuda-pathfinder": "1.9.1",
+        "cuda-python": "13.5.1",
+        "numpy": "2.5.4",
+        "tensorrt_cu13": "11.5.0.63",
+        "tensorrt_cu13_bindings": "11.5.0.63",
+        "tensorrt_cu13_libs": "11.5.0.63"
+      }
+    },
+    {
+      "round": 5,
+      "mode": "mixed_host",
+      "engine_sha256": "067f3b618ab0c4e23e71136e986b2bec37953753d18edd0bac4fd465060a31df",
+      "setup_ms": 209.384300000238,
+      "engine_layers": 232,
+      "stable_buffer_addresses": true,
+      "changed_input_changes_output": true,
+      "restore_parity": true,
+      "last_output_parity": true,
+      "host_output_reused": true,
+      "tensorrt_version": "11.5.0.63",
+      "versions": {
+        "cuda-bindings": "13.5.1",
+        "cuda-core": "1.3.1",
+        "cuda-pathfinder": "1.9.1",
+        "cuda-python": "13.5.1",
+        "numpy": "2.5.4",
+        "tensorrt_cu13": "11.5.0.63",
+        "tensorrt_cu13_bindings": "11.5.0.63",
+        "tensorrt_cu13_libs": "11.5.0.63"
+      }
+    },
+    {
+      "round": 5,
+      "mode": "mixed_resident",
+      "engine_sha256": "067f3b618ab0c4e23e71136e986b2bec37953753d18edd0bac4fd465060a31df",
+      "setup_ms": 207.14099999986502,
+      "engine_layers": 232,
+      "stable_buffer_addresses": true,
+      "changed_input_changes_output": true,
+      "restore_parity": true,
+      "last_output_parity": true,
+      "host_output_reused": false,
+      "tensorrt_version": "11.5.0.63",
+      "versions": {
+        "cuda-bindings": "13.5.1",
+        "cuda-core": "1.3.1",
+        "cuda-pathfinder": "1.9.1",
+        "cuda-python": "13.5.1",
+        "numpy": "2.5.4",
+        "tensorrt_cu13": "11.5.0.63",
+        "tensorrt_cu13_bindings": "11.5.0.63",
+        "tensorrt_cu13_libs": "11.5.0.63"
+      }
+    },
+    {
+      "round": 5,
+      "mode": "fp32_resident",
+      "engine_sha256": "136651e27f384bb9e60b4dc6178af73166c6c6cba964983b7e60c2f18a8161d9",
+      "setup_ms": 311.59110000044166,
+      "engine_layers": 318,
+      "stable_buffer_addresses": true,
+      "changed_input_changes_output": true,
+      "restore_parity": true,
+      "last_output_parity": true,
+      "host_output_reused": false,
+      "tensorrt_version": "11.5.0.63",
+      "versions": {
+        "cuda-bindings": "13.5.1",
+        "cuda-core": "1.3.1",
+        "cuda-pathfinder": "1.9.1",
+        "cuda-python": "13.5.1",
+        "numpy": "2.5.4",
+        "tensorrt_cu13": "11.5.0.63",
+        "tensorrt_cu13_bindings": "11.5.0.63",
+        "tensorrt_cu13_libs": "11.5.0.63"
+      }
+    }
+  ],
+  "nvidia_smi": "Mon Dec 14 19:16:01 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 621.40                 KMD Version: 621.40        CUDA UMD Version: 13.5     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 3070 ...  WDDM  |   00000000:01:00.0  On |                  N/A |\n| N/A   51C    P8             15W /   85W |     260MiB /   8192MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A           10652    C+G   C:\\Windows\\explorer.exe               N/A      |\n|    0   N/A  N/A           12020    C+G   ...CI\\ArmouryCrateKeyControl.exe      N/A      |\n|    0   N/A  N/A           15000    C+G   ...ressVPN\\expressvpn-client.exe      N/A      |\n+-----------------------------------------------------------------------------------------+\n"
+}

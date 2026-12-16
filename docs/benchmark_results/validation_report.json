@@ -1,0 +1,103 @@
+{
+  "status": "passed",
+  "audit_sha256": "fb5259c5d03f590fb81c0057e6ceeb7971722b439e82f541e4a159eba2f1fdf5",
+  "experiments": 8,
+  "configurations": 26,
+  "timed_inferences": 65000,
+  "parity_records": 115,
+  "parity_passed": 115,
+  "parity_unknown": 0,
+  "rounds": 5,
+  "iterations_per_block": 500,
+  "warmup_per_block": 50,
+  "model_sha256": "a3f5d4e73644d1f0b8f7fc3dc589a946e43b147dffb36a1b91a9a9208a3a88ed",
+  "image_sha256": "af8a44ba709cd44dfe3579d11bc671afdeb78fd9c92a3ede5d032055657e69a2",
+  "tensor_sha256": "dd7bef074fbdb392aa8543bce2b1d941c6f4c96efa921389ca88c8b9b4124551",
+  "input_shape": [
+    1,
+    3,
+    640,
+    640
+  ],
+  "runs": [
+    {
+      "experiment": "cpu",
+      "summary_path": "cpu_20261214T150029_860837Z/summary.csv",
+      "summary_sha256": "fee47b0206869adb8fd76f45b037604ca8c83debb1064dc013925aff6bf7caec",
+      "metadata_path": "cpu_20261214T150029_860837Z/metadata.json",
+      "metadata_sha256": "c79f9d21ee7832eb952e31ea661b636a66f5084d18175a0be7a756b221af7287",
+      "parity_path": "cpu_20261214T150029_860837Z/parity.json",
+      "parity_sha256": "03a4ed4ff2ab1a2c87eadccd7776008e3358a0b88b6ef3ea73a56a682e0f8e02"
+    },
+    {
+      "experiment": "gpu_backends",
+      "summary_path": "gpu_backends_20261214T151112_160981Z/summary.csv",
+      "summary_sha256": "25d619697cbe1e91a87b4b0986e4dc560ee619630baa8d91aaee2a55fba0ef9c",
+      "metadata_path": "gpu_backends_20261214T151112_160981Z/metadata.json",
+      "metadata_sha256": "892a7ce106cfa6182048044bc075fbc1d4b9e1e485de7598a15ec019bb05619f",
+      "parity_path": "gpu_backends_20261214T151112_160981Z/backend_parity.json",
+      "parity_sha256": "447a9f6098fb5a49610101de41075fe19440bc5d6803c80398800f70e8e64148"
+    },
+    {
+      "experiment": "ort_devices",
+      "summary_path": "ort_devices_20261214T150740_310899Z/summary.csv",
+      "summary_sha256": "c33107dfc9496d905aff21b587ccde665990fe17f41ab38891da73d6e62a66a6",
+      "metadata_path": "ort_devices_20261214T150740_310899Z/metadata.json",
+      "metadata_sha256": "f40974640ad243f620797ff701d56e2929ad4ade9b7da87089857b3b15bdb731",
+      "parity_path": "ort_devices_20261214T150740_310899Z/device_parity.json",
+      "parity_sha256": "b6365bfaecd89da3c8c4aee5426301575ad81a3309d3bdb885da19e4096964b7"
+    },
+    {
+      "experiment": "graph_cpu",
+      "summary_path": "graph_cpu_20261214T151244_851196Z/summary.csv",
+      "summary_sha256": "ea408c41dc0af0c4e367fbe4abdeb9be018872edea47e40622031eae9dd3c3af",
+      "metadata_path": "graph_cpu_20261214T151244_851196Z/metadata.json",
+      "metadata_sha256": "67ecc3acb6b11758480bdc79079bcaf17cc2604d223c1afb6ef5f94fd7cf16ee",
+      "parity_path": "graph_cpu_20261214T151244_851196Z/graph_parity.json",
+      "parity_sha256": "22ca490a8d19e48cfe0c7714d7ccbcc1c5dfd01ddc82d8aad036c1f239424a77"
+    },
+    {
+      "experiment": "graph_cuda",
+      "summary_path": "graph_cuda_20261214T152440_684447Z/summary.csv",
+      "summary_sha256": "cd36d0ac2dadd0753316f98ecb7f742528b85db39c3f2b86ad63928d44b149e9",
+      "metadata_path": "graph_cuda_20261214T152440_684447Z/metadata.json",
+      "metadata_sha256": "6a328419973bedb3cbd3297ed560135462aeebea141fdd131d3a4cc6ad88f5ad",
+      "parity_path": "graph_cuda_20261214T152440_684447Z/graph_parity.json",
+      "parity_sha256": "9cf3a9d485b812d38f65bf8fe1b64613cb8d6e341c1a0a9f5aff395f3bf4130d"
+    },
+    {
+      "experiment": "io_binding",
+      "summary_path": "io_binding_20261214T152659_147870Z/summary.csv",
+      "summary_sha256": "40e7a71b1486221601a8931fe0f065262c58ae819ab31f3ef6d604ea50d5e0be",
+      "metadata_path": "io_binding_20261214T152659_147870Z/metadata.json",
+      "metadata_sha256": "c87744c409bddc34df4dbdc776c3563a0aeb986db0f1968a8ec3919e9a0e1287",
+      "parity_path": "io_binding_20261214T152659_147870Z/io_parity.json",
+      "parity_sha256": "c644359c9fd82266716689ceae4087caf3671ec7d1327af43589929aa1611809"
+    },
+    {
+      "experiment": "trt_fp32",
+      "summary_path": "trt_fp32_20261214T154329_236915Z/summary.csv",
+      "summary_sha256": "3d72292ff3ab2d8b9d96c84fc7e7153d9a7c9f0ce64cc87959aaaedece40e4f3",
+      "metadata_path": "trt_fp32_20261214T154329_236915Z/metadata.json",
+      "metadata_sha256": "472a152c2d25a6bd87f54ad4874c984c8165dacfe69f40406ce770f91c537a31",
+      "parity_path": "trt_fp32_20261214T154329_236915Z/backend_parity.json",
+      "parity_sha256": "7ecff4ecced1be4ed53dad3f925b48fdb47cbd5e9c108a68b1ab9d0f5e88fa6e"
+    },
+    {
+      "experiment": "trt_precision",
+      "summary_path": "trt_precision_20261214T154601_265941Z/summary.csv",
+      "summary_sha256": "44209f7467916c7f506929dc949fe518fe8f0afcddc3f6be57ef07518e465ffc",
+      "metadata_path": "trt_precision_20261214T154601_265941Z/metadata.json",
+      "metadata_sha256": "304d1a81a3de7d0cca91e012e7a7ceaaf88e8a8dca38969ecfed94f2443a48d5",
+      "parity_path": "trt_precision_20261214T154601_265941Z/precision_parity.json",
+      "parity_sha256": "add86331c79097eca764ead5e99463946a4a6b718bba225b2145c5730cdde107"
+    }
+  ],
+  "limitations": [
+    "Single fixed input; parity is not dataset accuracy.",
+    "No HTTP, preprocessing or NMS in timed scope.",
+    "No sustained RAM/VRAM measurements or independent trial confidence intervals.",
+    "Host TensorRT reuses pageable output; ORT session.run returns NumPy output.",
+    "Resident input is preloaded; scope changes are not pure backend speedups."
+  ]
+}

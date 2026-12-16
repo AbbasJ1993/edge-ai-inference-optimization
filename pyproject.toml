@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edge-ai-inference-optimization"
+version = "0.1.0.dev0"
+description = "Reusable host-to-host YOLO11n inference backends and benchmarking utilities"
+readme = "PACKAGE_README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = ["numpy>=1.24", "Pillow>=10"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+
+[project.optional-dependencies]
+ort-cpu = ["onnxruntime>=1.20"]
+ort-cuda = ["onnxruntime-gpu>=1.21"]
+pytorch = ["torch>=2.9", "ultralytics>=8.3"]
+tensorrt = ["tensorrt-cu13==11.5.0.63", "cuda-python==13.5.1"]
+benchmark = ["onnx>=1.16", "onnxconverter-common", "matplotlib>=3.10"]
+dev = ["build>=1.2"]
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["edge_ai", "edge_ai.*"]
+namespaces = false
