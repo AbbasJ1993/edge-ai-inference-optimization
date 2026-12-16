@@ -26,14 +26,7 @@ Each comparison uses its own experimental baseline, not a cumulative speedup. Ho
 
 ## Library architecture
 
-```text
-Image → shared letterbox preprocessing → InferenceBackend → raw output → postprocessing
-                                          |
-                                     ManagedBackend
-                                  validation / lock / copy / close
-                                          |
-                        PyTorch / ONNX Runtime / TensorRT adapters
-```
+![Library architecture: shared preprocessing, managed inference backends and postprocessing](docs/architecture/library_architecture.png)
 
 The public host-to-host interface accepts CPU NumPy FP32 `(1, 3, 640, 640)` and returns an independent CPU NumPy FP32 `(1, 84, 8400)` array. Shared postprocessing supports class-aware NMS and coordinate restoration. Managed calls are serialized per instance; TensorRT and ORT bound host mode use an owner thread. Runtime configuration prevents conflicting PyTorch thread policies in one process. Optional runtimes are loaded only when needed. Low-level benchmark paths remain separate from the managed API.
 
@@ -75,7 +68,7 @@ Supported backend names: `ort_cpu`, `ort_cuda`, `ort_cuda_bound`, `pytorch_cpu`,
 | Final benchmark parity acceptance | 115/115 records passed |
 | Wheel and sdist validation | Passed; 17 modules; development version 0.1.0.dev0 |
 
-The numerical parity result uses the recorded acceptance criteria, including mixed-precision detection parity; 10 mixed-precision raw FP32-tolerance diagnostics failed as documented in the technical analysis. This is not a dataset-level accuracy test. The smoke tests check functional contracts, not parallel throughput or sustained VRAM use. CI is configured for Windows and Ubuntu, Python 3.12/3.13 unit tests, synthetic ORT CPU integration, and package validation. Hosted CI and real installed-package inference are separate acceptance steps; no hosted pass is claimed here.
+The numerical parity result uses the recorded acceptance criteria, including mixed-precision detection parity; 10 mixed-precision raw FP32-tolerance diagnostics failed as documented in the technical analysis. This is not a dataset-level accuracy test. The smoke tests check functional contracts, not parallel throughput or sustained VRAM use. CI is configured for Windows and Ubuntu, Python 3.12/3.13 unit tests, synthetic ORT CPU integration, and package validation. The [first hosted CI run](https://github.com/AbbasJ1993/edge-ai-inference-optimization/actions/runs/49850610678) passed all seven job instances (commit `7da0043`, 43 seconds, seven artifacts). This includes synthetic ORT CPU integration on both operating systems and package build, validation and isolated import on Ubuntu. Real YOLO inference from the installed package remains a separate acceptance step.
 
 See [testing instructions](TESTING.md), [CI design](CI.md), [coverage evidence](docs/reports/coverage.json) and [integration evidence](docs/reports/integration_report.json).
 
@@ -104,10 +97,14 @@ The root output directory is intentionally ignored. Published evidence under `do
 | 3.4 | [Graph optimization](STEP_03_4.md) |
 | 3.5 | [I/O binding](STEP_03_5.md) |
 | 3.6 | [TensorRT smoke](STEP_03_6_1.md), [FP32 comparison](STEP_03_6_2.md), [mixed export](STEP_03_6_3.md), [precision comparison](STEP_03_6_4.md) |
-| 3.7 | Jetson skipped: physical hardware unavailable |
+| 3.7 | Jetson deployment deferred to future work: physical hardware unavailable |
 | 3.8 | [Final benchmark and analysis](STEP_03_8.md) |
 | 3.9 | [Package API](PACKAGE_README.md), [tests](TESTING.md), [CI](CI.md) |
 
 ## Limitations and release status
 
 One fixed image and one hardware platform were used for the final model-level experiments. No mAP evaluation, sustained memory profiling, Jetson deployment, HTTP load testing, or actual CUDA Graph capture/replay was measured. Cross-experiment comparisons are descriptive; use paired comparisons for speedups. The managed interface introduces validation, copying and scheduling overhead that has not been separately benchmarked. The library remains a development distribution; review licensing and third-party/model redistribution restrictions before public release.
+
+### Future work: NVIDIA Jetson
+
+Jetson deployment and hardware-specific benchmarking (Step 3.7) were deferred because physical hardware was unavailable. Once a compatible Jetson device is available, the plan is to validate the JetPack/CUDA/TensorRT environment, rebuild compatible engines as needed, and evaluate numerical parity, latency, throughput, memory use, power and thermal behavior. No Jetson deployment or performance result is claimed in this release. This work is separate from the upcoming inference-serving benchmark.

@@ -325,7 +325,7 @@ The following hashes identify the final benchmark inputs and engines. Original s
 - **Statistics:** five rounds and 2,500 samples/configuration provide descriptive quantiles, not independent trial confidence intervals. More repeated runs with monitored clocks and thermal state would improve the assessment of small differences and rare outliers. P99 is not a worst-case execution-time guarantee.
 - **Resource usage:** no sustained CPU/RAM, GPU utilization, VRAM, power or energy measurements suitable for a cross-backend comparison. The NVIDIA-SMI snapshots and serialized engine size cannot establish memory or energy savings.
 - **Implementation:** ORT and TensorRT host output allocation differ; backend environments and independent test conditions can differ. These are implementation-level comparisons, not isolation of a single kernel optimization.
-- **Deployment:** Jetson evaluation (Step 3.7) was skipped because physical hardware was unavailable. No claim is made about Jetson performance. TensorRT engine compatibility must be checked or engines rebuilt for a target environment.
+- **Deployment:** Jetson evaluation (Step 3.7) was skipped because physical hardware was unavailable and is deferred to future work. Once compatible hardware is available, validate the JetPack/CUDA/TensorRT environment, rebuild compatible engines as needed, and measure numerical parity, latency, throughput, memory use, power and thermal behavior. No claim is made about Jetson deployment or performance.
 - **Additional optimization:** CUDA Graph capture/replay, dynamic batch workloads and INT8 are not evaluated. Their performance or accuracy impact is not assumed.
 
 ## 8. Conclusion and next project boundary
