@@ -21,6 +21,8 @@ htmlcov/
 build/
 dist/
 *.egg-info/
+.eggs/
+
 
 # Model weights
 weights/*
@@ -72,3 +74,5 @@ Desktop.ini
 # Temporary files and logs
 *.log
 *.tmp
+
+
