@@ -9,6 +9,7 @@ This directory contains a curated snapshot of the final model-level experiments 
 - [Evidence validation](benchmark_results/validation_report.json) and [pinned audit](reports/benchmark_audit.json)
 - [Figure index](figures/FIGURES.md) and [figure manifest](figures/figure_manifest.json)
 - [Coverage](reports/coverage.json) and [source-tree integration](reports/integration_report.json)
+- [Installed-package integration summary](reports/installed_package_summary.json) — seven real-model cases; derived from the local development-wheel report with machine paths and process logs omitted.
 - [TensorRT FP32 smoke](reports/tensorrt_fp32_smoke.json), [mixed smoke](reports/tensorrt_mixed_smoke.json), [conversion](reports/mixed_precision_conversion.json)
 
 ## Re-analysis

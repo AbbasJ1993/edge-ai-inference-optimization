@@ -65,8 +65,24 @@ The commands above intentionally write to the ignored root `benchmark_results/`.
 
 ## 4. CI and release boundaries
 
-For standard CPU GitHub Actions runners, run layer 1 and the synthetic ORT CPU integration in layer 2. Do not report GPU integration as passed from CPU-only runners. Run layer 3 on the appropriate local hardware or separately provisioned GPU runners. Real wheel installation and import from outside the repository remain Step 3.9.8. No library source files or dependency metadata were changed in this patch, so the existing wheel does not need rebuilding for this step.
+For standard CPU GitHub Actions runners, run layer 1 and the synthetic ORT CPU integration in layer 2. Do not report GPU integration as passed from CPU-only runners. Run layer 3 on the appropriate local hardware or separately provisioned GPU runners. Real wheel installation and inference outside the repository are checked separately in Step 3.9.8. A rebuild and revalidation are required whenever distribution metadata or library code changes.
 
 ## Reference and subsequent local validation
 
-A reconstruction of the submitted source snapshot with patches 3.9.1–3.9.5 was tested under Linux, Python 3.13.5, coverage.py 7.13.3. The 137-test baseline yielded 78.42% combined coverage; the 155-test suite yielded 87.12% (88.97% statement coverage and 80.22% branch coverage). The suite also passed with optional-runtime imports blocked in the main test process. The real model and ORT fixture tests require local runtimes/assets and were not executed in this reconstruction. Subsequent Windows validation passed all 155 tests with the same coverage values; the seven real YOLO smoke cases also passed. See [coverage evidence](docs/reports/coverage.json) and [integration evidence](docs/reports/integration_report.json). Synthetic ONNX fixture and hosted CI results must be confirmed separately. Coverage numbers may vary with environment.
+A reconstruction of the submitted source snapshot with patches 3.9.1–3.9.5 was tested under Linux, Python 3.13.5, coverage.py 7.13.3. The 137-test baseline yielded 78.42% combined coverage; the 155-test suite yielded 87.12% (88.97% statement coverage and 80.22% branch coverage). The suite also passed with optional-runtime imports blocked in the main test process. The real model and ORT fixture tests require local runtimes/assets and were not executed in this reconstruction. Subsequent Windows validation passed all 155 tests with the same coverage values; the seven real YOLO smoke cases also passed. See [coverage evidence](docs/reports/coverage.json) and [integration evidence](docs/reports/integration_report.json). The first hosted CI run subsequently passed all seven job instances, including the synthetic ONNX fixtures on Windows and Ubuntu (see [CI.md](CI.md)). Coverage numbers may vary with environment.
+
+## 5. Installed-package validation (Step 3.9.8)
+
+The rebuilt development wheel (`0.1.0.dev0`) passed all seven real-model smoke cases on Windows on 2026-12-17. All 17 installed modules and distribution metadata were checked against that wheel, using isolated workers outside the checkout. One fresh environment resolved the ORT CPU extra from scratch; four existing environments retained their already provisioned native dependencies. The checks include preprocessing, inference, postprocessing, output ownership, repeatability under serialized cross-thread calls, invalid input rejection and terminal cleanup. No sustained performance or dataset accuracy is measured.
+
+From the repository root, after installing the validated wheel into the required environments, use:
+
+```powershell
+python -m scripts.verify_installed_package `
+    --wheel "path/to/validated.whl" `
+    --validation "path/to/package_validation.json" `
+    --suite all `
+    --output "dist/installed_package_report.json"
+```
+
+See the [curated evidence summary](docs/reports/installed_package_summary.json). The original report contains local paths and remains outside version control. The development wheel result does not validate a later release artifact: repeat archive and installed-package checks for that exact wheel.
