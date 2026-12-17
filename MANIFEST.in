@@ -1,4 +1,5 @@
 include PACKAGE_README.md
+include LICENSE
 prune scripts
 prune tests
 prune weights
@@ -12,3 +13,4 @@ prune .venv*
 prune .edge-inference-env
 prune edge-inference-*
 global-exclude *.py[cod] *.pt *.pth *.onnx *.engine *.plan *.dll *.so *.pyd
+

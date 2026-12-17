@@ -31,8 +31,26 @@ def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def verify_license_metadata(metadata, label, expression, files):
+    require(metadata.get_all('License-Expression', []) == [expression],
+            f'{label}: incorrect License-Expression')
+    require(sorted(metadata.get_all('License-File', [])) == sorted(files),
+            f'{label}: incorrect License-File fields')
+    version = metadata['Metadata-Version']
+    require(version is not None and tuple(map(int, version.split('.'))) >= (2, 4),
+            f'{label}: PEP 639 requires Metadata-Version >= 2.4')
+
+
 def verify(dist: Path, root: Path):
     project = tomllib.loads((root / 'pyproject.toml').read_text(encoding='utf-8'))['project']
+    expression = project.get('license')
+    license_files = project.get('license-files')
+    require(expression == 'AGPL-3.0-only', 'Expected AGPL-3.0-only project license')
+    require(license_files == ['LICENSE'], 'Expected license-files = ["LICENSE"]')
+    license_path = root / 'LICENSE'
+    require(license_path.is_file(), 'Missing LICENSE in source tree')
+    license_bytes = license_path.read_bytes()
+    require(bool(license_bytes.strip()), 'Empty LICENSE in source tree')
     stem = project['name'].replace('-', '_') + '-' + project['version']
     wheel = dist / (stem + '-py3-none-any.whl')
     sdist = dist / (stem + '.tar.gz')
@@ -55,6 +73,9 @@ def verify(dist: Path, root: Path):
         require(set(metadata.get_all('Provides-Extra', [])) == set(project['optional-dependencies']), 'Incorrect extras')
         requirements = metadata.get_all('Requires-Dist', [])
         require(set(r for r in requirements if ';' not in r) == set(project['dependencies']), 'Unexpected mandatory dependencies')
+        verify_license_metadata(metadata, 'Wheel', expression, license_files)
+        require(info + 'licenses/LICENSE' in names, 'Missing LICENSE in wheel')
+        require(z.read(info + 'licenses/LICENSE') == license_bytes, 'LICENSE mismatch in wheel')
         require(z.testzip() is None, 'Corrupted wheel member')
     with tarfile.open(sdist, 'r:gz') as t:
         entries = t.getmembers()
@@ -63,13 +84,18 @@ def verify(dist: Path, root: Path):
         names = [m.name[len(stem)+1:] for m in entries if m.isfile()]
         safe_members(names)
         require(len(names) == len(set(names)), 'Duplicate sdist entries')
-        require(expected | {'pyproject.toml', 'MANIFEST.in', 'PACKAGE_README.md'} <= set(names), 'Missing sdist sources')
-        for name in expected | {'pyproject.toml', 'MANIFEST.in', 'PACKAGE_README.md'}:
+        require(expected | {'pyproject.toml', 'MANIFEST.in', 'PACKAGE_README.md', 'LICENSE', 'PKG-INFO'} <= set(names), 'Missing sdist sources')
+        for name in expected | {'pyproject.toml', 'MANIFEST.in', 'PACKAGE_README.md', 'LICENSE'}:
             require(t.extractfile(stem + '/' + name).read() == (root / name).read_bytes(), f'Source mismatch in sdist: {name}')
+        sdist_metadata = BytesParser().parsebytes(t.extractfile(stem + '/PKG-INFO').read())
+        require(sdist_metadata['Name'] == project['name'] and sdist_metadata['Version'] == project['version'], 'Incorrect sdist distribution identity')
+        verify_license_metadata(sdist_metadata, 'sdist', expression, license_files)
     return {'status': 'passed', 'distribution': project['name'], 'version': project['version'],
             'library_modules': len(expected), 'wheel': wheel.name, 'wheel_sha256': sha256(wheel),
             'sdist': sdist.name, 'sdist_sha256': sha256(sdist), 'extras': sorted(project['optional-dependencies']),
             'core_requirements': project['dependencies'], 'wheel_requires_dist': requirements,
+            'license_expression': expression, 'license_files': license_files,
+            'license_sha256': sha256(license_path), 'license_verified': True,
             'scope': 'Archive contents and metadata; not native runtime installation or inference'}
 
 

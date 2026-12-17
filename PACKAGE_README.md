@@ -86,3 +86,13 @@ Run the repository unit suite separately with `python -m unittest discover
 -s tests -v`. The distribution excludes tests, scripts, benchmark data, the curated `docs/`
 folder, generated `ci_reports/`, and model assets. The development version is not a public release; license and
 third-party/model redistribution terms must be reviewed before publication.
+
+## License
+
+Copyright © 2026 Abbas Jalilian.
+
+This project is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0-only).
+
+See the [LICENSE](LICENSE) file for the full license text.
+
+Third-party dependencies, pretrained models, and external assets remain subject to their respective licenses.

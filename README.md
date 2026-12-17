@@ -2,6 +2,12 @@
 
 **A comparative study of ONNX Runtime, CUDA, and TensorRT**
 
+[![CI](https://img.shields.io/github/actions/workflow/status/AbbasJ1993/edge-ai-inference-optimization/ci.yml?branch=main&label=CI)](https://github.com/AbbasJ1993/edge-ai-inference-optimization/actions)
+[![Tests](https://img.shields.io/badge/tests-155%20passed-brightgreen.svg)](TESTING.md)
+[![Coverage](https://img.shields.io/badge/coverage-87.12%25-brightgreen.svg)](docs/reports/coverage.json)
+[![Python](https://img.shields.io/badge/CI%20tested-Python%203.12%20%7C%203.13-blue.svg)](CI.md)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
+
 A reusable, synchronous YOLO11n inference library and reproducible model-level benchmarking project. It compares PyTorch and ONNX Runtime on CPU and CUDA, ONNX Runtime graph optimization and I/O binding, and native TensorRT FP32 and mixed FP16/FP32 engines. It is the inference component of a separate computer vision serving project; HTTP serving and concurrent workload benchmarks are outside this repository's measured scope.
 
 ## Results at a glance
@@ -110,3 +116,13 @@ One fixed image and one hardware platform were used for the final model-level ex
 ### Future work: NVIDIA Jetson
 
 Jetson deployment and hardware-specific benchmarking (Step 3.7) were deferred because physical hardware was unavailable. Once a compatible Jetson device is available, the plan is to validate the JetPack/CUDA/TensorRT environment, rebuild compatible engines as needed, and evaluate numerical parity, latency, throughput, memory use, power and thermal behavior. No Jetson deployment or performance result is claimed in this release. This work is separate from the upcoming inference-serving benchmark.
+
+## License
+
+Copyright © 2026 Abbas Jalilian.
+
+This project is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0-only).
+
+See the [LICENSE](LICENSE) file for the full license text.
+
+Third-party dependencies, pretrained models, and external assets remain subject to their respective licenses.

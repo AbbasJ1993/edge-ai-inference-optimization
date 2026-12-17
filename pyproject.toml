@@ -14,6 +14,8 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
 ]
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
 
 [project.optional-dependencies]
 ort-cpu = ["onnxruntime>=1.20"]
