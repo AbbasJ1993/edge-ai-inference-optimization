@@ -2,7 +2,7 @@
 
 **A comparative study of ONNX Runtime, CUDA, and TensorRT**
 
-[![CI](https://img.shields.io/github/actions/workflow/status/AbbasJ1993/edge-ai-inference-optimization/ci.yml?branch=main&label=CI)](https://github.com/AbbasJ1993/edge-ai-inference-optimization/actions)
+[![CI](https://github.com/AbbasJ1993/edge-ai-inference-optimization/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AbbasJ1993/edge-ai-inference-optimization/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/tests-155%20passed-brightgreen.svg)](TESTING.md)
 [![Coverage](https://img.shields.io/badge/coverage-87.12%25-brightgreen.svg)](docs/reports/coverage.json)
 [![Python](https://img.shields.io/badge/CI%20tested-Python%203.12%20%7C%203.13-blue.svg)](CI.md)
