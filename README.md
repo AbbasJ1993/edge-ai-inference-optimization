@@ -2,7 +2,7 @@
 
 **A comparative study of ONNX Runtime, CUDA, and TensorRT**
 
-[![CI](https://img.shields.io/github/actions/workflow/status/AbbasJ1993/edge-ai-inference-optimization/ci.yml?branch=main&label=CI)](https://github.com/AbbasJ1993/edge-ai-inference-optimization/actions)
+[![CI](https://github.com/AbbasJ1993/edge-ai-inference-optimization/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AbbasJ1993/edge-ai-inference-optimization/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/tests-155%20passed-brightgreen.svg)](TESTING.md)
 [![Coverage](https://img.shields.io/badge/coverage-87.12%25-brightgreen.svg)](docs/reports/coverage.json)
 [![Python](https://img.shields.io/badge/CI%20tested-Python%203.12%20%7C%203.13-blue.svg)](CI.md)
@@ -72,8 +72,8 @@ Supported backend names: `ort_cpu`, `ort_cuda`, `ort_cuda_bound`, `pytorch_cpu`,
 | Combined coverage | 87.12% (gate: 85%) |
 | Real YOLO managed-backend smoke tests | 7/7 passed on Windows |
 | Final benchmark parity acceptance | 115/115 records passed |
-| Wheel and sdist validation | Passed; 17 modules; development version 0.1.0.dev0 |
-| Installed-package real-model integration | 7/7 passed; all 17 installed modules verified against the wheel in every case |
+| Wheel and sdist validation | Passed for 1.0.0; 17 modules; AGPL-3.0-only license and third-party notices verified |
+| Installed-package real-model integration | 7/7 passed for 0.1.0.dev0; all 17 installed modules verified against the wheel in every case |
 | Fresh consumer installation | ORT CPU extra installed and tested in a new environment |
 
 The numerical parity result uses the recorded acceptance criteria, including mixed-precision detection parity; 10 mixed-precision raw FP32-tolerance diagnostics failed as documented in the technical analysis. This is not a dataset-level accuracy test. The smoke tests check functional contracts, not parallel throughput or sustained VRAM use. CI is configured for Windows and Ubuntu, Python 3.12/3.13 unit tests, synthetic ORT CPU integration, and package validation. The [first hosted CI run](https://github.com/AbbasJ1993/edge-ai-inference-optimization/actions/runs/49850610678) passed all seven job instances (commit `7da0043`, 43 seconds, seven artifacts). This includes synthetic ORT CPU integration on both operating systems and package build, validation and isolated import on Ubuntu. On 2026-12-17, all seven real-model smoke cases also passed using the rebuilt development wheel installed in five dedicated environments, with isolated execution outside the checkout. The ORT CPU extra was installed from scratch; the other runtimes were already provisioned. The [installed-package evidence summary](docs/reports/installed_package_summary.json) records the verified wheel and model hashes, runtime versions and functional results. This is not a clean-install test of every GPU dependency or a serving performance test.
@@ -111,7 +111,7 @@ The root output directory is intentionally ignored. Published evidence under `do
 
 ## Limitations and release status
 
-One fixed image and one hardware platform were used for the final model-level experiments. No mAP evaluation, sustained memory profiling, Jetson deployment, HTTP load testing, or actual CUDA Graph capture/replay was measured. Cross-experiment comparisons are descriptive; use paired comparisons for speedups. The managed interface introduces validation, copying and scheduling overhead that has not been separately benchmarked. Version `1.0.0` is prepared for release; the recorded installed-wheel evidence is for `0.1.0.dev0`. Final release artifact validation and public publication are pending. See [CHANGELOG.md](CHANGELOG.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
+One fixed image and one hardware platform were used for the final model-level experiments. No mAP evaluation, sustained memory profiling, Jetson deployment, HTTP load testing, or actual CUDA Graph capture/replay was measured. Cross-experiment comparisons are descriptive; use paired comparisons for speedups. The managed interface introduces validation, copying and scheduling overhead that has not been separately benchmarked. Version `1.0.0` is prepared for release; the recorded installed-wheel evidence is for `0.1.0.dev0`. The 1.0.0 wheel and sdist have passed archive and license validation; final installed-wheel integration and public publication are pending. See [CHANGELOG.md](CHANGELOG.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ### Future work: NVIDIA Jetson
 
