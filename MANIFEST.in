@@ -1,5 +1,7 @@
 include PACKAGE_README.md
 include LICENSE
+include THIRD_PARTY_NOTICES.md
+include CHANGELOG.md
 prune scripts
 prune tests
 prune weights

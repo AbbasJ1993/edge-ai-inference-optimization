@@ -2,7 +2,7 @@
 
 **A comparative study of ONNX Runtime, CUDA, and TensorRT**
 
-[![CI](https://github.com/AbbasJ1993/edge-ai-inference-optimization/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AbbasJ1993/edge-ai-inference-optimization/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/AbbasJ1993/edge-ai-inference-optimization/ci.yml?branch=main&label=CI)](https://github.com/AbbasJ1993/edge-ai-inference-optimization/actions)
 [![Tests](https://img.shields.io/badge/tests-155%20passed-brightgreen.svg)](TESTING.md)
 [![Coverage](https://img.shields.io/badge/coverage-87.12%25-brightgreen.svg)](docs/reports/coverage.json)
 [![Python](https://img.shields.io/badge/CI%20tested-Python%203.12%20%7C%203.13-blue.svg)](CI.md)
@@ -111,7 +111,7 @@ The root output directory is intentionally ignored. Published evidence under `do
 
 ## Limitations and release status
 
-One fixed image and one hardware platform were used for the final model-level experiments. No mAP evaluation, sustained memory profiling, Jetson deployment, HTTP load testing, or actual CUDA Graph capture/replay was measured. Cross-experiment comparisons are descriptive; use paired comparisons for speedups. The managed interface introduces validation, copying and scheduling overhead that has not been separately benchmarked. The library remains a development distribution; review licensing and third-party/model redistribution restrictions before public release.
+One fixed image and one hardware platform were used for the final model-level experiments. No mAP evaluation, sustained memory profiling, Jetson deployment, HTTP load testing, or actual CUDA Graph capture/replay was measured. Cross-experiment comparisons are descriptive; use paired comparisons for speedups. The managed interface introduces validation, copying and scheduling overhead that has not been separately benchmarked. Version `1.0.0` is prepared for release; the recorded installed-wheel evidence is for `0.1.0.dev0`. Final release artifact validation and public publication are pending. See [CHANGELOG.md](CHANGELOG.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ### Future work: NVIDIA Jetson
 
@@ -125,4 +125,4 @@ This project is licensed under the GNU Affero General Public License v3.0 (AGPL-
 
 See the [LICENSE](LICENSE) file for the full license text.
 
-Third-party dependencies, pretrained models, and external assets remain subject to their respective licenses.
+Third-party dependencies, pretrained models, and external assets remain subject to their respective licenses. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the distribution boundary and downstream use considerations.

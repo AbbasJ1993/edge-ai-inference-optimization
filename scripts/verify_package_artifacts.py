@@ -46,11 +46,14 @@ def verify(dist: Path, root: Path):
     expression = project.get('license')
     license_files = project.get('license-files')
     require(expression == 'AGPL-3.0-only', 'Expected AGPL-3.0-only project license')
-    require(license_files == ['LICENSE'], 'Expected license-files = ["LICENSE"]')
+    require(license_files == ['LICENSE', 'THIRD_PARTY_NOTICES.md'], 'Expected project license and third-party notices')
     license_path = root / 'LICENSE'
-    require(license_path.is_file(), 'Missing LICENSE in source tree')
-    license_bytes = license_path.read_bytes()
-    require(bool(license_bytes.strip()), 'Empty LICENSE in source tree')
+    license_contents = {}
+    for name in license_files:
+        path = root / name
+        require(path.is_file(), f'Missing {name} in source tree')
+        license_contents[name] = path.read_bytes()
+        require(bool(license_contents[name].strip()), f'Empty {name} in source tree')
     stem = project['name'].replace('-', '_') + '-' + project['version']
     wheel = dist / (stem + '-py3-none-any.whl')
     sdist = dist / (stem + '.tar.gz')
@@ -74,8 +77,9 @@ def verify(dist: Path, root: Path):
         requirements = metadata.get_all('Requires-Dist', [])
         require(set(r for r in requirements if ';' not in r) == set(project['dependencies']), 'Unexpected mandatory dependencies')
         verify_license_metadata(metadata, 'Wheel', expression, license_files)
-        require(info + 'licenses/LICENSE' in names, 'Missing LICENSE in wheel')
-        require(z.read(info + 'licenses/LICENSE') == license_bytes, 'LICENSE mismatch in wheel')
+        for name, content in license_contents.items():
+            require(info + 'licenses/' + name in names, f'Missing {name} in wheel')
+            require(z.read(info + 'licenses/' + name) == content, f'{name} mismatch in wheel')
         require(z.testzip() is None, 'Corrupted wheel member')
     with tarfile.open(sdist, 'r:gz') as t:
         entries = t.getmembers()
@@ -84,8 +88,8 @@ def verify(dist: Path, root: Path):
         names = [m.name[len(stem)+1:] for m in entries if m.isfile()]
         safe_members(names)
         require(len(names) == len(set(names)), 'Duplicate sdist entries')
-        require(expected | {'pyproject.toml', 'MANIFEST.in', 'PACKAGE_README.md', 'LICENSE', 'PKG-INFO'} <= set(names), 'Missing sdist sources')
-        for name in expected | {'pyproject.toml', 'MANIFEST.in', 'PACKAGE_README.md', 'LICENSE'}:
+        require(expected | {'pyproject.toml', 'MANIFEST.in', 'PACKAGE_README.md', 'CHANGELOG.md', 'PKG-INFO'} | set(license_files) <= set(names), 'Missing sdist sources')
+        for name in expected | {'pyproject.toml', 'MANIFEST.in', 'PACKAGE_README.md', 'CHANGELOG.md'} | set(license_files):
             require(t.extractfile(stem + '/' + name).read() == (root / name).read_bytes(), f'Source mismatch in sdist: {name}')
         sdist_metadata = BytesParser().parsebytes(t.extractfile(stem + '/PKG-INFO').read())
         require(sdist_metadata['Name'] == project['name'] and sdist_metadata['Version'] == project['version'], 'Incorrect sdist distribution identity')
@@ -96,6 +100,7 @@ def verify(dist: Path, root: Path):
             'core_requirements': project['dependencies'], 'wheel_requires_dist': requirements,
             'license_expression': expression, 'license_files': license_files,
             'license_sha256': sha256(license_path), 'license_verified': True,
+            'notice_sha256': sha256(root / 'THIRD_PARTY_NOTICES.md'), 'notices_verified': True,
             'scope': 'Archive contents and metadata; not native runtime installation or inference'}
 
 
