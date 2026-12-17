@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "distribution": "edge-ai-inference-optimization",
+  "version": "1.0.0",
+  "library_modules": 17,
+  "wheel": "edge_ai_inference_optimization-1.0.0-py3-none-any.whl",
+  "wheel_sha256": "ccf9b14c15c493d0b4b0a007cbb4f423ed4e2a2af73f49b87200cffa52997923",
+  "sdist": "edge_ai_inference_optimization-1.0.0.tar.gz",
+  "sdist_sha256": "77ec8003f27fbcbc44b5f97aaf04943d298a2f69c3caf740f8b3a749ccae7bea",
+  "extras": [
+    "benchmark",
+    "dev",
+    "ort-cpu",
+    "ort-cuda",
+    "pytorch",
+    "tensorrt"
+  ],
+  "core_requirements": [
+    "numpy>=1.24",
+    "Pillow>=10"
+  ],
+  "wheel_requires_dist": [
+    "numpy>=1.24",
+    "Pillow>=10",
+    "onnxruntime>=1.20; extra == \"ort-cpu\"",
+    "onnxruntime-gpu>=1.21; extra == \"ort-cuda\"",
+    "torch>=2.9; extra == \"pytorch\"",
+    "ultralytics>=8.3; extra == \"pytorch\"",
+    "tensorrt-cu13==11.5.0.63; extra == \"tensorrt\"",
+    "cuda-python==13.5.1; extra == \"tensorrt\"",
+    "onnx>=1.16; extra == \"benchmark\"",
+    "onnxconverter-common; extra == \"benchmark\"",
+    "matplotlib>=3.10; extra == \"benchmark\"",
+    "build>=1.2; extra == \"dev\""
+  ],
+  "license_expression": "AGPL-3.0-only",
+  "license_files": [
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+  "license_verified": true,
+  "notice_sha256": "321ca0867795a844569e48f2c2dd07924c26932778460d72727f6996405ca173",
+  "notices_verified": true,
+  "scope": "Archive contents and metadata; not native runtime installation or inference"
+}

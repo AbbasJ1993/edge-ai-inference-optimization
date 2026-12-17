@@ -1,0 +1,339 @@
+{
+  "status": "passed",
+  "suite": "all",
+  "timestamp_utc": "2026-12-17T08:54:16.732372+00:00",
+  "version": "1.0.0",
+  "wheel_sha256": "ccf9b14c15c493d0b4b0a007cbb4f423ed4e2a2af73f49b87200cffa52997923",
+  "evidence_sha256": "b754974b595d63b9a0ebac3a9705a312bc55ab546d6ae191387091fef566e127",
+  "selected": 7,
+  "passed": 7,
+  "failed": 0,
+  "threads": 4,
+  "scope": "Installed wheel, isolated worker outside checkout, real model smoke; not performance or dataset accuracy. Only ORT CPU is intended for a newly provisioned runtime environment.",
+  "source_report_sha256": "6319e5ae7ecbe30508dd91466933683843844b7ca1d91a3674aac9694f314806",
+  "provenance": "Curated summary of the original local v1.0.0 installed-package report. Absolute paths, process diagnostics and interpreter paths are omitted. The original report remains local; this file is not a byte-identical copy.",
+  "cases": [
+    {
+      "case": "ort_cpu",
+      "backend": "ort_cpu",
+      "status": "passed",
+      "returncode": 0,
+      "environment": "fresh ORT CPU consumer",
+      "python_version": "3.12.10",
+      "verified_modules": 17,
+      "wheel_sha256": "ccf9b14c15c493d0b4b0a007cbb4f423ed4e2a2af73f49b87200cffa52997923",
+      "output_shape": [
+        1,
+        84,
+        8400
+      ],
+      "dtype": "float32",
+      "isolated_mode": true,
+      "installed_wheel_verified": true,
+      "independent_outputs": true,
+      "changed_input_changes_output": true,
+      "cross_thread_repeat_parity": true,
+      "invalid_input_rejected": true,
+      "close_verified": true,
+      "postprocessing_verified": true,
+      "detections": [
+        {
+          "class_id": 2,
+          "confidence": 0.9077517986297607,
+          "bbox": [
+            72.5877685546875,
+            89.44909722955377,
+            1088.658984375,
+            550.3458246454462
+          ]
+        }
+      ],
+      "detection_count": 1,
+      "model_sha256": "a3f5d4e73644d1f0b8f7fc3dc589a946e43b147dffb36a1b91a9a9208a3a88ed",
+      "image_sha256": "af8a44ba709cd44dfe3579d11bc671afdeb78fd9c92a3ede5d032055657e69a2",
+      "dependencies": {
+        "numpy": "2.5.5",
+        "Pillow": "13.0.0",
+        "onnxruntime": "1.32.0"
+      },
+      "diagnostic": null
+    },
+    {
+      "case": "pytorch_cpu",
+      "backend": "pytorch_cpu",
+      "status": "passed",
+      "returncode": 0,
+      "environment": "existing dedicated runtime environment",
+      "python_version": "3.12.10",
+      "verified_modules": 17,
+      "wheel_sha256": "ccf9b14c15c493d0b4b0a007cbb4f423ed4e2a2af73f49b87200cffa52997923",
+      "output_shape": [
+        1,
+        84,
+        8400
+      ],
+      "dtype": "float32",
+      "isolated_mode": true,
+      "installed_wheel_verified": true,
+      "independent_outputs": true,
+      "changed_input_changes_output": true,
+      "cross_thread_repeat_parity": true,
+      "invalid_input_rejected": true,
+      "close_verified": true,
+      "postprocessing_verified": true,
+      "detections": [
+        {
+          "class_id": 2,
+          "confidence": 0.9077516198158264,
+          "bbox": [
+            72.5877685546875,
+            89.44905598958333,
+            1088.6587646484375,
+            550.3457559121621
+          ]
+        }
+      ],
+      "detection_count": 1,
+      "model_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "image_sha256": "af8a44ba709cd44dfe3579d11bc671afdeb78fd9c92a3ede5d032055657e69a2",
+      "dependencies": {
+        "numpy": "2.5.4",
+        "Pillow": "13.0.0",
+        "onnxruntime": "1.32.0",
+        "torch": "2.15.0+cpu",
+        "torchvision": "0.29.2+cpu",
+        "ultralytics": "8.4.228"
+      },
+      "diagnostic": null
+    },
+    {
+      "case": "ort_cuda",
+      "backend": "ort_cuda",
+      "status": "passed",
+      "returncode": 0,
+      "environment": "existing dedicated runtime environment",
+      "python_version": "3.12.10",
+      "verified_modules": 17,
+      "wheel_sha256": "ccf9b14c15c493d0b4b0a007cbb4f423ed4e2a2af73f49b87200cffa52997923",
+      "output_shape": [
+        1,
+        84,
+        8400
+      ],
+      "dtype": "float32",
+      "isolated_mode": true,
+      "installed_wheel_verified": true,
+      "independent_outputs": true,
+      "changed_input_changes_output": true,
+      "cross_thread_repeat_parity": true,
+      "invalid_input_rejected": true,
+      "close_verified": true,
+      "postprocessing_verified": true,
+      "detections": [
+        {
+          "class_id": 2,
+          "confidence": 0.9077522158622742,
+          "bbox": [
+            72.58787841796875,
+            89.44909722955377,
+            1088.6588745117188,
+            550.3458246454462
+          ]
+        }
+      ],
+      "detection_count": 1,
+      "model_sha256": "a3f5d4e73644d1f0b8f7fc3dc589a946e43b147dffb36a1b91a9a9208a3a88ed",
+      "image_sha256": "af8a44ba709cd44dfe3579d11bc671afdeb78fd9c92a3ede5d032055657e69a2",
+      "dependencies": {
+        "numpy": "2.5.4",
+        "Pillow": "13.0.0",
+        "onnxruntime-gpu": "1.32.0"
+      },
+      "diagnostic": "Previously investigated ORT CUDA plugin EP warning; case passed."
+    },
+    {
+      "case": "ort_cuda_bound",
+      "backend": "ort_cuda_bound",
+      "status": "passed",
+      "returncode": 0,
+      "environment": "existing dedicated runtime environment",
+      "python_version": "3.12.10",
+      "verified_modules": 17,
+      "wheel_sha256": "ccf9b14c15c493d0b4b0a007cbb4f423ed4e2a2af73f49b87200cffa52997923",
+      "output_shape": [
+        1,
+        84,
+        8400
+      ],
+      "dtype": "float32",
+      "isolated_mode": true,
+      "installed_wheel_verified": true,
+      "independent_outputs": true,
+      "changed_input_changes_output": true,
+      "cross_thread_repeat_parity": true,
+      "invalid_input_rejected": true,
+      "close_verified": true,
+      "postprocessing_verified": true,
+      "detections": [
+        {
+          "class_id": 2,
+          "confidence": 0.9077522158622742,
+          "bbox": [
+            72.58787841796875,
+            89.44909722955377,
+            1088.6588745117188,
+            550.3458246454462
+          ]
+        }
+      ],
+      "detection_count": 1,
+      "model_sha256": "a3f5d4e73644d1f0b8f7fc3dc589a946e43b147dffb36a1b91a9a9208a3a88ed",
+      "image_sha256": "af8a44ba709cd44dfe3579d11bc671afdeb78fd9c92a3ede5d032055657e69a2",
+      "dependencies": {
+        "numpy": "2.5.4",
+        "Pillow": "13.0.0",
+        "onnxruntime-gpu": "1.32.0"
+      },
+      "diagnostic": "Previously investigated ORT CUDA plugin EP warning; case passed."
+    },
+    {
+      "case": "pytorch_cuda",
+      "backend": "pytorch_cuda",
+      "status": "passed",
+      "returncode": 0,
+      "environment": "existing dedicated runtime environment",
+      "python_version": "3.12.10",
+      "verified_modules": 17,
+      "wheel_sha256": "ccf9b14c15c493d0b4b0a007cbb4f423ed4e2a2af73f49b87200cffa52997923",
+      "output_shape": [
+        1,
+        84,
+        8400
+      ],
+      "dtype": "float32",
+      "isolated_mode": true,
+      "installed_wheel_verified": true,
+      "independent_outputs": true,
+      "changed_input_changes_output": true,
+      "cross_thread_repeat_parity": true,
+      "invalid_input_rejected": true,
+      "close_verified": true,
+      "postprocessing_verified": true,
+      "detections": [
+        {
+          "class_id": 2,
+          "confidence": 0.9077520966529846,
+          "bbox": [
+            72.5877685546875,
+            89.44904224292651,
+            1088.6587646484375,
+            550.3457696588189
+          ]
+        }
+      ],
+      "detection_count": 1,
+      "model_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "image_sha256": "af8a44ba709cd44dfe3579d11bc671afdeb78fd9c92a3ede5d032055657e69a2",
+      "dependencies": {
+        "numpy": "2.5.4",
+        "Pillow": "13.0.0",
+        "torch": "2.15.0+cu132",
+        "torchvision": "0.29.2+cu132",
+        "ultralytics": "8.4.228"
+      },
+      "diagnostic": null
+    },
+    {
+      "case": "tensorrt_fp32",
+      "backend": "tensorrt",
+      "status": "passed",
+      "returncode": 0,
+      "environment": "existing dedicated runtime environment",
+      "python_version": "3.12.10",
+      "verified_modules": 17,
+      "wheel_sha256": "ccf9b14c15c493d0b4b0a007cbb4f423ed4e2a2af73f49b87200cffa52997923",
+      "output_shape": [
+        1,
+        84,
+        8400
+      ],
+      "dtype": "float32",
+      "isolated_mode": true,
+      "installed_wheel_verified": true,
+      "independent_outputs": true,
+      "changed_input_changes_output": true,
+      "cross_thread_repeat_parity": true,
+      "invalid_input_rejected": true,
+      "close_verified": true,
+      "postprocessing_verified": true,
+      "detections": [
+        {
+          "class_id": 2,
+          "confidence": 0.9077519178390503,
+          "bbox": [
+            72.5877685546875,
+            89.44905598958333,
+            1088.6588745117188,
+            550.3457559121621
+          ]
+        }
+      ],
+      "detection_count": 1,
+      "model_sha256": "136651e27f384bb9e60b4dc6178af73166c6c6cba964983b7e60c2f18a8161d9",
+      "image_sha256": "af8a44ba709cd44dfe3579d11bc671afdeb78fd9c92a3ede5d032055657e69a2",
+      "dependencies": {
+        "numpy": "2.5.4",
+        "Pillow": "13.0.0",
+        "tensorrt-cu13": "11.5.0.63",
+        "cuda-python": "13.5.1"
+      },
+      "diagnostic": null
+    },
+    {
+      "case": "tensorrt_mixed",
+      "backend": "tensorrt",
+      "status": "passed",
+      "returncode": 0,
+      "environment": "existing dedicated runtime environment",
+      "python_version": "3.12.10",
+      "verified_modules": 17,
+      "wheel_sha256": "ccf9b14c15c493d0b4b0a007cbb4f423ed4e2a2af73f49b87200cffa52997923",
+      "output_shape": [
+        1,
+        84,
+        8400
+      ],
+      "dtype": "float32",
+      "isolated_mode": true,
+      "installed_wheel_verified": true,
+      "independent_outputs": true,
+      "changed_input_changes_output": true,
+      "cross_thread_repeat_parity": true,
+      "invalid_input_rejected": true,
+      "close_verified": true,
+      "postprocessing_verified": true,
+      "detections": [
+        {
+          "class_id": 2,
+          "confidence": 0.9072265625,
+          "bbox": [
+            72.0,
+            89.41441441441441,
+            1089.0,
+            550.2252252252251
+          ]
+        }
+      ],
+      "detection_count": 1,
+      "model_sha256": "067f3b618ab0c4e23e71136e986b2bec37953753d18edd0bac4fd465060a31df",
+      "image_sha256": "af8a44ba709cd44dfe3579d11bc671afdeb78fd9c92a3ede5d032055657e69a2",
+      "dependencies": {
+        "numpy": "2.5.4",
+        "Pillow": "13.0.0",
+        "tensorrt-cu13": "11.5.0.63",
+        "cuda-python": "13.5.1"
+      },
+      "diagnostic": null
+    }
+  ]
+}
